@@ -1,0 +1,496 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A dimension-independent gap S > 200n/123 for complete minimal hypersurfaces of the sphere with constant scalar curvature},
+  pdfauthor={Yi Yu}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks[1]
+
+\title{A dimension-independent gap $S>200n/123$ for complete minimal hypersurfaces of the sphere with constant scalar curvature}
+\author{Yi Yu\\New York University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. We prove that $S>n$ implies $S>200n/123$. In dimensions $n\ge3$, a limiting form of the Omori--Yau maximum principle and tensor projection inequalities reduce the proof to two exhaustive outward-rounded interval certificates in four spectral variables. The degree-two polynomial multiplier bound on diagonals, PMD(2), and a uniform endpoint estimate extend the exclusion to $t=77/200$, where $t=(S-n)/S$. Dimensions one and two are treated directly. The accompanying verifiers and rational checks reproduce the calculation.
+\end{abstract}
+
+\begin{theorem}\label{thm:gap}
+Let $n\ge1$ and let $M^n\subset S^{n+1}(1)$ be a complete smooth minimal hypersurface without boundary. If $S=|h|^2$ is constant and $S>n$, then $S>200n/123$.
+\end{theorem}
+
+The Gauss equation gives scalar curvature $n(n-1)-S$. The theorem applies in particular to closed hypersurfaces. Set $t=(S-n)/S$, $t_b=3/8$ and $T_*=77/200$. A monotonicity argument and the baseline certificate at $t_b$ exclude $0<t\le t_b$. The PMD(2) certificate at $T_*$ uses a bound uniform over $[t_b,T_*]$. All tensor norms count ordered indices.
+
+\section{Curvature identities and the maximum principle}
+
+Work in a principal orthonormal frame at the point in question. Write $h=(h_{ij})$ for the second fundamental form, $\lambda_i$ for its eigenvalues, $f_j=\sum\lambda_i^j$, $\mathcal H_{ijk}=h_{ij;k}$, and $K_{ijkl}=h_{ij;kl}$, with the final index differentiated last. The trace of $h$ vanishes, $S=f_2$, and Codazzi makes $\mathcal H$ symmetric in all three slots. Put
+\[
+A=\sum\lambda_i^2 \mathcal H_{ijk}^2,\quad B_{\mathrm{PT}}=\sum\lambda_i\lambda_j \mathcal H_{ijk}^2,
+ \quad C_{\mathrm{PT}}=\sum\lambda_i \mathcal H_{ijk}^2,\quad D_l=\sum_i\lambda_i^2 \mathcal H_{iil}.
+\]
+All unconstrained repeated indices in sums run from 1 to $n$. The two traces of $\mathcal H$, with weights 1 and $\lambda_i$, vanish by minimality and constancy of $S$.
+
+With the Gauss convention
+\[
+R_{sikl}=\delta_{sk}\delta_{il}-\delta_{sl}\delta_{ik}
+                 +h_{sk}h_{il}-h_{sl}h_{ik},
+\]
+the difference of derivatives in the order $kl-lk$ acts on each covariant slot $i$ by contracting $R_{sikl}$ into that slot. Using Codazzi, commute in $\sum_k h_{ik;jk}$. The reversed term is zero by the derivative of minimality. The curvature terms in a diagonal frame are diagonal, with entry $\sum_k(\lambda_i-\lambda_k)(1+\lambda_i\lambda_k)=(n-S)\lambda_i$. Hence
+\[
+\Delta h=(n-S)h,\qquad |\mathcal H|^2=S(S-n)=tS^2,\qquad t=1-n/S.
+\]
+The norm identity follows by differentiating $S$ twice. This is the constant-$S$ form of Simons' identity~\cite{Simons}.
+
+To compare $\sum_l h_{ij;kll}$ with $(\Delta h_{ij})_{;k}$, differentiate the commutator on $h$ in $l$ and commute on the three-tensor $h_{ij;l}$. After contraction with $\mathcal H_{ijk}$, the four equal curvature terms on the slots of the second fundamental form total $4(|\mathcal H|^2+B_{\mathrm{PT}})$. Each of these four terms is
+\[
+\sum \mathcal H_{ijk} \mathcal H_{sjl}R_{sikl}
+ = |\mathcal H|^2+B_{\mathrm{PT}}-\sum_j\big[(\sum_i \mathcal H_{iij})^2+(\sum_i\lambda_i\mathcal H_{iij})^2\big].
+\]
+The curvature on the third slot gives $(n-1)|\mathcal H|^2-A$ by Gauss. The differentiated curvature contributes $2(B_{\mathrm{PT}}-A)$, since $\sum_l R_{sikl;l}=(\lambda_i-\lambda_s)\mathcal H_{sik}$, again by Codazzi and minimality. Applying $\Delta |\mathcal H|^2=0$ now gives the Peng--Terng identity~\cite{PengTerng}
+\[
+|K|^2=S(S-n)(S-2n-3)+3(A-2B_{\mathrm{PT}}).
+\]
+
+Let $U=\Sym K$, where symmetrization averages permutations. By Codazzi and the commutator, $K=U$ off the index patterns $iikk$ with $i\ne k$. On the six permutations there are two values, each three times, with
+\[
+K_{iikk}-K_{kkii}=r_{ik}=(\lambda_i-\lambda_k)(1+\lambda_i\lambda_k).
+\]
+Consequently $|K|^2-|U|^2=\tfrac34\sum_{ik} r_{ik}^2$. Minimality, the Hessian of $S$, and the derivative of $|\mathcal H|^2$ give respectively
+\[
+\begin{aligned}
+\sum_i U_{iikl}&=-\tfrac12 tS\lambda_k\delta_{kl},\\
+\sum_i\lambda_i U_{iikl}&=-\sum_{ij}\mathcal H_{ijk}\mathcal H_{ijl}
+       -\tfrac12\delta_{kl}(S+\lambda_k f_3-S\lambda_k^2),\\
+\sum_{ijk}\mathcal H_{ijk}U_{ijkl}&=-\tfrac32\lambda_l D_l.
+\end{aligned}
+\]
+The corrections in the two traces of $U$ are the sums of $r_{ik}/2$ with the respective trace weights. For the last, $\sum \mathcal H_{ijk}K_{ijkl}=0$ and the correction is $3\sum_i \mathcal H_{iil}r_{il}/2$, equal to $3\lambda_lD_l/2$ by the two zero traces of $\mathcal H$.
+
+Choose $k=7/5$ and $F=S f_4/4-k f_3^2/6$. The test function comes from Yang--Cheng~\cite{YangCheng}, with this coefficient and the limiting-array argument as in Cheng--Li--Wei--Yin~\cite[\S~3]{CLWY}. On a complete Riemannian manifold with Ricci curvature bounded below, the Omori--Yau Laplacian maximum principle states that a $C^2$ function $F$ bounded above admits a sequence of points $P_j$ with
+\[
+F(P_j)>\sup_M F-1/j,\qquad
+ |\nabla F|(P_j)<1/j,\qquad \Delta F(P_j)<1/j .
+\]
+See \cite{Omori,Yau}. Here $F$ is bounded above by constancy of $S$, and the Gauss equation gives $\operatorname{Ric}\ge(n-1-S)g_M$, where $g_M$ is the induced metric. The supremum need not be attained. In fixed dimension the principal curvatures and the arrays $\mathcal H,K$ are bounded by the curvature identities above. Choose principal frames at $P_j$ and pass to a subsequence on which these arrays and the principal curvatures converge. The limits satisfy the algebraic curvature identities and the conditions $\nabla F=0$ and $\Delta F\le0$, interpreted via their expressions in the arrays. Local unit normals suffice because $F$ is even in the principal curvatures.
+
+\section{Dimensionless variables}
+
+The assumption $S>n$ gives $t>0$, so the normalized cubic below is well-defined. Write
+\[
+\tau=1/n,\quad x_i=\lambda_i/\sqrt S,\quad y=\mathcal H/(\sqrt t\,S),
+ \quad u=U/S^{3/2},\quad m_j=\sum_i x_i^j,\quad p=m_3,\quad \mu=m_4.
+\]
+We have $\sum x_i=0,\ \sum x_i^2=\|y\|^2=1$. Set
+\[
+\phi_i=x_i^2-px_i-\tau,\quad v=\sum\phi_i^2=\mu-p^2-\tau,\quad
+ W=\sum x_i^2\phi_i^2,\quad Q=(v+4W)/6.
+\]
+The vectors $1,x,\phi$ are mutually orthogonal. Define
+\[
+\begin{gathered}
+a=\sum x_i^2 y_{ijk}^2,\qquad b=\sum x_i x_j y_{ijk}^2,\qquad c=\sum x_i y_{ijk}^2,\\
+d_l=\sum_i x_i^2y_{iil},\qquad z=a+2b,\qquad j=\sum_l x_l^2 d_l^2.
+\end{gathered}
+\]
+The normalized curvature identity becomes
+\begin{equation}\label{eq:curvature}
+P=|u|^2=t(2t-1)+3t(a-2b)-\tfrac32 v-(3t-\tfrac32t^2)\tau.
+\end{equation}
+In fact $\sum r_{ij}^2/(2S^3)=\mu-p^2-(1+t)/S=v+t^2\tau$.
+The gradient condition and the Laplacian condition give
+\begin{equation}\label{eq:variational}
+\sum_i(x_i^3-kp x_i^2)y_{iil}=0,\qquad
+ L_F=2a+b-2kp c-3k\sum_l d_l^2-\mu+kp^2\le0.
+\end{equation}
+To obtain these relations, differentiate $\operatorname{tr}((h_{ij})^s)$, meaning the trace of the matrix power. Its derivative is $s\operatorname{tr}(h^{s-1}\nabla h)$ in matrix notation. The product rule gives $\Delta f_3=3(n-S)f_3+6C_{\mathrm{PT}}$ and $\Delta f_4=4(n-S)f_4+4(2A+B_{\mathrm{PT}})$, with $\nabla_l f_3=3D_l$. This yields $\Delta F=t S^4 L_F$.
+
+\section{The degree-two polynomial multiplier bound on diagonals (PMD(2))}\label{sec:pmd}
+
+Identify a vector with its diagonal matrix when used as a two-tensor. Put $T(P_1,P_2)=\Sym(P_1\otimes P_2)$. Contraction of the six placements of a pair gives
+\begin{equation}\label{eq:gram}
+\begin{aligned}
+6\langle T(P_1,P_2),T(P_3,P_4)\rangle
+&=(P_1\cdot P_3)(P_2\cdot P_4)+(P_1\cdot P_4)(P_2\cdot P_3)\\
+&\quad+4\sum_i P_{1,i}P_{2,i}P_{3,i}P_{4,i}.
+\end{aligned}
+\end{equation}
+The two dot-product terms pair the same two slots. Each of the four crossed placements requires all four diagonal indices to coincide.
+
+PMD(2) optimizes over all multipliers obtained by testing the two known trace constraints against diagonal polynomials in $x$ of degree at most two, including repeated spectra. For a diagonal test polynomial $P_2$, the contractions corresponding to $P_1=1$ and $P_1=x$, respectively, are
+\[
+-\tfrac t2\sum x_iP_{2,i},\qquad
+ \tfrac12\sum P_{2,i}(x_i^2-px_i-(1-t)\tau)-t\sum_iP_{2,i}\sum_{j,k}y_{jki}^2 .
+\]
+For any two such polynomials with value vectors $\mathbf g,\mathbf f$, set $\mathcal D=T(1,\mathbf g)+T(x,\mathbf f)$. If $\mathbf r$ and $\mathbf s$ are the two diagonal traces of $u$ given by these contractions, then
+\begin{equation}\label{eq:pmd}
+ P\ge 2(\mathbf g\cdot\mathbf r+\mathbf f\cdot\mathbf s)-\|\mathcal D\|^2.
+\end{equation}
+Indeed $\|u-\mathcal D\|^2\ge0$ and $\langle u,\mathcal D\rangle=\mathbf g\cdot\mathbf r+\mathbf f\cdot\mathbf s$. Formula \eqref{eq:gram} gives the norm explicitly:
+\begin{align*}
+6\|\mathcal D\|^2={}&(n+4)\|\mathbf g\|^2+(\textstyle\sum_i g_i)^2
+ +2(\mathbf g\cdot x)\textstyle\sum_i f_i+8\sum_i x_i g_i f_i\\
+ &+\|\mathbf f\|^2+(\mathbf f\cdot x)^2+4\sum_i x_i^2f_i^2.
+\end{align*}
+Take the six rows $T(P_1,P_2)$ with $P_1=1,x$ and $P_2=1,x,x^2$. Let $M$ be their Gram matrix and $\mathbf b$ the column of contractions with $u$. The right-hand side of \eqref{eq:pmd} in these coordinates is $2\sigma^T\mathbf b-\sigma^TM\sigma$ for a coefficient vector $\sigma$. Thus only $t$, the moments $m_0,\ldots,m_6$, and the cubic contractions $c,a$ enter, with $m_0=n$. For any maximal independent principal submatrix indexed by $I$, optimal coefficients there are $M_I^{-1}(\mathbf b)_I$, with zero elsewhere. The exact lower bound is
+\[
+-\frac{\det\begin{pmatrix}0&(\mathbf b)_I^T\\(\mathbf b)_I&M_I\end{pmatrix}}{\det M_I}.
+\] This follows by completing the square in $2\sigma^T\mathbf b-\sigma^TM\sigma$. Dependent rows have matching right-hand sides since the contractions are genuine. Equivalently $P\ge \mathbf b^TM^+\mathbf b$. This formula specifies the coefficients by rational operations separately on every rank stratum and requires no regularization.
+
+Explicitly drop the duplicate $T(x,1)=T(1,x)$ and order the remaining rows by the pairs of powers $(0,0)$, $(0,1)$, $(0,2)$, $(1,1)$, and $(1,2)$. In that basis the upper triangle of $6M$ and the right-hand side are
+\[
+\begin{pmatrix}
+ 2n(n+2)&0&2n+4&4&4p\\
+ &n+4&(n+4)p&4p&1+4\mu\\
+ &&(n+4)\mu+1&4\mu&p+4m_5\\
+ &&&2+4\mu&2p+4m_5\\
+ &&&&\mu+p^2+4m_6
+ \end{pmatrix},\qquad
+ \mathbf b=\begin{pmatrix}0\\-t/2\\-tp/2\\-tc\\(v+t\tau)/2-ta\end{pmatrix}.
+\]
+This supplies the full five-coefficient symbolic optimizer from the preceding determinant formula. The verifiers use explicit rational multipliers in this space.
+
+The certificate uses the following family. Set $T=T(x,\phi)$, $R=T(x,1)$, and choose $0\le L\le2$. Formula \eqref{eq:gram} gives
+\[
+\begin{gathered}
+|T|^2=Q,\qquad |R|^2=(n+4)/6,\qquad \langle T,R\rangle=2v/3,\\
+\langle u,T\rangle=v/2-t(a-pc-\tau),\qquad \langle u,R\rangle=-t/2.
+\end{gathered}
+\]
+Optimize the coefficient of $R$ after subtracting $LT$. There is also a test $\mathcal Y=\Sym(y\otimes (x_ld_l)_l)$. Its norm squared is at most $j$, because symmetrization is an orthogonal projection. The two traces of $y$ give $\langle R,\mathcal Y\rangle=0$ and $\langle T,\mathcal Y\rangle=j/2$ by placing the last slot in either factor. The third trace constraint on $u$ gives $\langle u,\mathcal Y\rangle=-3j/2$. Orthogonal projection of $u-LT$ now yields
+\begin{equation}\label{eq:hessian}
+P\ge L v-2Lt(a-pc-\tau)-L^2Q
+ +\frac{6\tau}{1+4\tau}(t/2+2Lv/3)^2+\frac{(3+L)^2}{4}j.
+\end{equation}
+Terms with $j=0$ follow directly by omitting the zero test.
+
+The verifier may also use $LT+N T(x,x)$ in this same degree-two space. Set $Q_c=2\sum_i x_i^3\phi_i/3$ and $Q_x=(1+2\mu)/3$. By \eqref{eq:gram} these are the cross Gram entry and the squared norm of $T(x,x)$. Its pairings with $u,R,\mathcal Y$ are $-tc,2p/3,0$, respectively. In \eqref{eq:hessian} this adds $-2tNc-2LNQ_c-N^2Q_x$ to the right-hand side and replaces $Lv$ in the trace square by $Lv+Np$. The basic test has $N=0$.
+
+\section{Cubic trace estimates}
+
+Use the nonnegative weights $y_{ijk}^2$ of total mass one on ordered triples. Write $s=x_i+x_j+x_k$. Then $c=\mathbb E s/3,\ z=\mathbb E s^2/3$. Split the components into the group of triples with three distinct indices and groups indexed by $l$, containing the permutations of $iil$. A pure triple $lll$ belongs to group $l$. In each group, $a,b,c,z$ mean the corresponding contributions to the full expectations. Write $N_l=\sum_i M_i y_{iil}^2$ with $M_l=1$, $M_i=3$ for $i\ne l$. Distinct triples together with these groups exhaust the norm. Only group $l$ contributes to $d_l$.
+
+Fix $l$, write $X=x_l,\ r=X^2,\ f=r-pX-\tau,\ D=1+2\tau+2r$, and define
+\[
+V_l=v+2 f^2/D,\qquad \omega_l=(1+2\tau)/D,\qquad
+ \rho_l=X+2(k-1)p-4Xf/D.
+\]
+For every real $s_0$, the following two estimates hold:
+\begin{equation}\label{eq:projection}
+3d_l^2\le V_l N_l,\qquad
+ \frac13\sum_i M_i(2x_i+X-s_0)^2y_{iil}^2
+ \ge \left(4\omega_l+\frac{(\rho_l-s_0)^2}{V_l}\right)d_l^2.
+\end{equation}
+For a row $q=(q_i)$ with squared norm $\sum_i M_i q_i^2$, contraction by a vector $\xi$ has coefficients $\xi_i/\sqrt{M_i}$ in orthonormal coordinates. For $\xi=\sqrt\tau\,1,x,\phi$, three times their Gram matrix is
+\[
+\diag(1,1,v)+2(\sqrt\tau,X,f)^T(\sqrt\tau,X,f).
+\]
+The leading block has inverse $I-2ee^T/D$ with $e=(\sqrt\tau,X)^T$. The last Schur complement equals $V_l$. On $q_i=y_{iil}$ the contractions equal $(0,0,d_l)$. On $q_i=(2x_i+X-s_0)y_{iil}$ they equal $(0,2d_l,[X+2(k-1)p-s_0]d_l)$ by \eqref{eq:variational}. Projecting in the two blocks proves \eqref{eq:projection}. If $V_l=0$, then $d_l=0$, and the lower bound zero suffices. For the later ratio bound the verifier uses a lower endpoint for $V_l$ only when that endpoint is positive.
+
+Orient the normal so that one coordinate $m\ge0$ has largest absolute value. Its index is called the distinguished index. Write
+\[
+R_0=m^2,\quad u_2=1-R_0,\quad u_3=p-m^3,\quad u_4=\mu-m^4,
+ \quad w=\sqrt{\min(R_0,u_2,\sqrt{u_4})}.
+\]
+All other coordinates have absolute value at most $w$. In particular the entire spectrum lies in $[-w,m]$. A further upper bound $3d_l^2\le V_l^*N_l$ is available. If $D_*=(kp-m)u_2-u_3\ne0$, take
+\begin{equation}\label{eq:aux-norm}
+V_l^*=\min\left(V_l, \frac{(m+w)^2u_2(u_2u_4-u_3^2)+2r(X-m)^2(u_2X-u_3)^2}{D_*^2}\right).
+\end{equation}
+Otherwise take $V_l^*=V_l$. In fact $G_*(x)=x(x-m)(u_2x-u_3)$ contracts against $y_{iil}$ to $D_*d_l$ by \eqref{eq:variational}. In its squared norm, the distinguished term vanishes and $\sum_i G_*(x_i)^2\le(m+w)^2u_2(u_2u_4-u_3^2)$, by expanding the remaining squared centered factor with weights $x_i^2$. Apply weighted Cauchy--Schwarz with $3/M_i=1+2\delta_{il}$. This proves \eqref{eq:aux-norm}.
+
+The gradient condition gives another projection. Put
+\[
+G(x)=x^3-kp x^2-\tau(1-k)p-(\mu-kp^2)x .
+\]
+The vector of its values is orthogonal to $1,x$ and has zero contraction with the row $y_{iil}$.
+
+\begin{lemma}[Gram feasibility]\label{lem:gram}
+For each spectral coordinate $X=x_l$, form three times the Gram matrix of $\sqrt\tau\,1,x,\phi,G$ in the weighted contraction coordinates of \eqref{eq:projection}. The Schur complement of its leading $2\times 2$ block is positive semidefinite. Its diagonal entries are $V_l$ and $B_{G,l}$ and its off-diagonal entry is $C_{G,l}$, where
+\[
+ B_{G,l}=\|G\|^2+2G(X)^2/D,\qquad C_{G,l}=3Q_c/2-kpv+2fG(X)/D.
+\]
+Here
+\[
+\|G\|^2=m_6-2kp m_5+k^2p^2\mu-\tau(1-k)^2p^2-(\mu-kp^2)^2.
+\]
+In particular, $C_{G,l}^2\le B_{G,l} V_l$ for every coordinate, irrespective of its cubic mass.
+\end{lemma}
+
+\begin{proof}
+In the weighted coordinates of \eqref{eq:projection}, the Gram matrix multiplied by three is the unweighted Gram matrix of the four vectors plus twice the outer product of their values at $l$. The leading block is $I+2ee^T$, which is positive definite. Taking its Schur complement leaves the Gram matrix of the last two scaled vectors projected orthogonally away from the span of the leading vectors. The formulas for the entries follow from $\phi,G\perp 1,x$ and $\langle\phi,G\rangle=3Q_c/2-kpv$. Its determinant is nonnegative, proving the claim.
+\end{proof}
+
+When $B_{G,l}>0$, we decrease $V_l^*$ to $\min(V_l^*,V_l-C_{G,l}^2/B_{G,l})$ by projecting away the gradient vector as well. Its contraction with $y_{iil}$ is zero, so the smaller projected norm gives the same bound $3d_l^2\le V_l^*N_l$. When $B_{G,l}=0$, the lemma gives $C_{G,l}=0$ and the subtraction is omitted. A certified violation $C_{G,l}^2>B_{G,l}V_l$ rules out the spectral coordinate even for a row of zero mass.
+
+\section{The scalar exclusion test}\label{sec:exclusion}
+
+Fix $L\in[0,2]$ and $0\le\alpha\le4+4L/3$. Subtract the right side of \eqref{eq:hessian} from \eqref{eq:curvature}, divide by $t>0$, and subtract $\alpha L_F$. The result must be nonnegative. Its value is
+\begin{equation}\label{eq:scalar}
+\mathcal E+\chi a+2(\alpha k-L)p c-\beta z
+     +\sum_l(3\alpha k-Jr)d_l^2,
+\end{equation}
+where the $r$ inside the sum means $x_l^2$, and
+\[
+\begin{split}
+ \beta&=3+\alpha/2,\quad \chi=6+2L-3\alpha/2,\quad J=(3+L)^2/(4t),\\
+ \mathcal E&=2t-1+\alpha(1-k)p^2+\alpha v
+ -[(3/2+L)v-L^2Q]/t\\
+ &\quad +(\alpha-3+3t/2-2L)\tau
+ -6\tau(t/2+2Lv/3)^2/[t(1+4\tau)] .
+ \end{split}
+\]
+For an additional multiplier $N$ as above, replace $(\alpha k-L)p$ throughout the linear term and all centers by $(\alpha k-L)p+N$. Add $(2LNQ_c+N^2Q_x)/t$ to $\mathcal E$ and use $Lv+Np$ in its trace square. The following formulas are written for $N=0$ with these substitutions understood for other choices.
+
+We give upper bounds for \eqref{eq:scalar} per unit group mass. In particular, all groups use the same $L,\alpha,N$ at a given spectral point.
+
+Put $e(X)=(m-X)(X+w)\ge0$. Using $X^2=(m-w)X+mw-e(X)$ and completing the square in $s$ gives center and additive constant
+\[
+s_0=[(\alpha k-L)p+\chi(m-w)/2]/\beta,\qquad
+ C_0=\chi mw+\beta s_0^2/3 .
+\]
+The three-distinct group has upper bound
+\begin{equation}\label{eq:distinct}
+\mathcal E+\min\{C_0,\ \chi/3+(\alpha k-L)^2p^2/(3\beta)\}.
+\end{equation}
+The second bound uses $a\le1/3$ per unit mass for distinct indices, since their squared eigenvalues sum to at most one. The verifier sharpens the numerator $\chi$ in this second bound to $\chi\min(1,R_0+\sqrt{2u_4})$. The three largest squared eigenvalues include the distinguished one, and the next two have sum at most $\sqrt{2u_4}$ by Cauchy--Schwarz.
+
+For a repeated group, one may retain a fraction $0\le q\le1$ of the exact identity $a=z/2-Xc+rN_l/2$ within that group. It follows by expanding $s=2x_i+X$, with $a$ per triple equal to $(2x_i^2+r)/3$. Bound the remaining fraction of $a$ by the preceding secant inequality, retaining at least $e(X)/3$ per unit mass. For any $q$ such that $b_0=\beta-q\chi/2>0$, put
+\[
+\begin{aligned}
+s_q&=\frac{(\alpha k-L)p+\chi[(1-q)(m-w)-qX]/2}{b_0},\\
+C_q&=b_0 s_q^2/3+\chi[(1-q)mw+qr/2-(1-q)e(X)/3].
+\end{aligned}
+\]
+The remaining negative square has coefficient $-b_0/3$ on $\sum_i M_i(2x_i+X-s_q)^2y_{iil}^2$. Apply \eqref{eq:projection} and \eqref{eq:aux-norm}. An upper bound per unit mass of this group is
+\begin{equation}\label{eq:repeated}
+\begin{gathered}
+\mathcal E+C_q+\tfrac13\max\{0,\min[A_lV_l-b_0(\rho_l-s_q)^2,\ A_l V_l^*]\},\\
+ A_l=3\alpha k-4b_0\omega_l-Jr.
+\end{gathered}
+\end{equation}
+Indeed a negative net coefficient of $d_l^2$ contributes at most zero. For a positive net coefficient, apply either of the two upper bounds on $d_l^2/N_l$, using \eqref{eq:aux-norm} only after dropping the residual $(\rho_l-s_q)^2/V_l$ from \eqref{eq:projection}. The term $-4b_0\omega_l d_l^2$ from the leading block of \eqref{eq:projection} is retained in both alternatives. If $V_l>0$, the positive part of the alternative involving $\rho_l-s_q$ inside the minimum can also be multiplied by $V_l^*/V_l$: apply the sharper norm bound to the full net coefficient of $d_l^2$. If $V_l=0$, \eqref{eq:repeated} also bounds the contribution. The choices $q=0,1,1/2$ suffice for the baseline check. They can differ between groups because \eqref{eq:repeated} already bounds each group's contribution to the same expression \eqref{eq:scalar}.
+
+For the baseline tests, the bounds \eqref{eq:distinct} and \eqref{eq:repeated} are nondecreasing in $t>0$ at fixed spectral data and multipliers. Indeed $Q\le v/2$: the unit vectors $x,\phi/\sqrt v$ are orthogonal, so their coordinate products have sum zero and absolute sum at most one. The sum of squares of the products is at most $1/2$, by separating their positive and negative parts. This proves $W\le v/2$, including $v=0$. Thus $(3/2+L)v-L^2Q\ge0$ for $0\le L\le2$. The trace-square term and the term $3t\tau/2$ in $\mathcal E$ contribute a combined coefficient of $t$ equal to $\tfrac32\tau(1-1/(1+4\tau))\ge0$. The additional term $2t$ is increasing, and the coefficient of $1/t$ is nonpositive. For a nonzero $N$, the baseline code verifies $(L^2/2-3/2-L)v+2LNQ_c+N^2Q_x\le0$ on the entire box. This gives the same sign of the inverse-$t$ term after the substitution, and $Lv+Np$ is independent of $t$. Finally $J$ decreases as $t$ increases. Consequently strict negativity at $t_b=3/8$ excludes every $0<t\le t_b$.
+
+\section{The extended scalar test and endpoint bound}\label{sec:endpoint}
+
+Use the diagonal test
+\[
+\mathcal D_0=L T(x,\phi)+N T(x,x)+Z T(1,\phi),\qquad Z=\zeta\tau .
+\]
+Together with $R=T(x,1)$ and $E=T(1,1)$ these directions span the PMD(2) space because $x^2=\phi+px+\tau$. We allow $L\ge0$ and $0\le\alpha\le4+4L/3$, so $\chi\ge0$. By \eqref{eq:gram}, $R$ and $E$ are orthogonal with squared norms $(n+4)/6$ and $n(n+2)/3$. Their pairings with $u-\mathcal D_0$ are $-t/2-2(Lv+Np)/3$ and $-2N/3$. Projecting the residual onto these two directions optimizes their coefficients for the chosen $L,N,Z$.
+
+For a vector $\mathbf e$ let $\mathcal Y(\mathbf e)=\Sym(y\otimes\mathbf e)$. Its norm is at most $\|\mathbf e\|$. The two zero traces of $y$ imply that it is orthogonal to $R$, $E$ and $T(x,x)$. For $T(x,\phi)$ and $T(1,\phi)$, the placements surviving these zero traces give pairings $\sum_l x_l d_l e_l/2$ and $\sum_l d_l e_l/2$. The third trace of $u$ gives $\langle u,\mathcal Y(\mathbf e)\rangle=-3\sum_l x_l d_l e_l/2$. Thus choosing $e_l=((3+L)x_l+Z)d_l$ gives the additional lower bound $\|\mathbf e\|^2/4$ for the residual squared norm. When $\mathbf e=0$, the same lower bound is zero.
+
+The change in \eqref{eq:scalar} is as follows. Replace the coefficient of $2c$ by $\ell=(\alpha k-L)p+N$ and use $\ell$ in the centers and distinct-triple bound. Replace $Jr$ by
+\begin{equation}\label{eq:row-penalty}
+\Pi_t(X)=\frac{((3+L)X+Z)^2}{4t},\qquad X=x_l.
+\end{equation}
+In $\mathcal E$, replace $Lv$ by $Lv+Np$ inside the trace square and add $E_*/t$, where
+\begin{align}\label{eq:extra-cost}
+E_*={}&2LNQ_c+N^2Q_x-\frac{4N^2\tau^2}{3(1+2\tau)}\notag\\
+ &+\tau\left[\frac{\zeta^2(1+4\tau)v}{6}
+       +\frac{4\zeta}{3}\left(L\sum_i x_i\phi_i^2+Nv\right)\right].
+\end{align}
+Indeed $\langle u,T(1,\phi)\rangle=0$ by the unweighted trace. Its squared norm is $(n+4)v/6$ and its pairings with $T(x,\phi)$ and $T(x,x)$ are $2\sum_i x_i\phi_i^2/3$ and $2v/3$. Together with the $E$ projection these give \eqref{eq:extra-cost}, with $\sum_i x_i\phi_i^2=m_5-2p\mu+p^3$. The formulas extend continuously to $\tau=0$. The modified expression is nonnegative by the same subtraction of a squared-norm bound and of $\alpha L_F$ used for \eqref{eq:scalar}.
+
+Write $\widehat{\mathcal E}(t)$ for the modified constant. At fixed spectrum and multipliers it has the form $A_1t+A_0+A_{-1}/t$, with coefficients independent of $t$. In fact
+\[
+A_1=2+\frac{6\tau^2}{1+4\tau}>0,\qquad
+A_{-1}=C_* -\frac{8\tau(Lv+Np)^2}{3(1+4\tau)},\qquad
+C_*=-\left(\tfrac32+L\right)v+L^2Q+E_*.
+\]
+For $t_b\le t\le T_*$, this gives
+\begin{equation}\label{eq:endpoint}
+\widehat{\mathcal E}(t)\le H_*:=\widehat{\mathcal E}(T_*)
+     +\max(0,C_*)\left(\frac{1}{t_b}-\frac{1}{T_*}\right).
+\end{equation}
+The linear difference is nonpositive, and $0\le 1/t-1/T_*\le 1/t_b-1/T_*$. Also $\Pi_t(X)\ge\Pi_{T_*}(X)$. Thus in the group estimates it suffices to use $H_*$ and $\Pi_{T_*}$. For $N=Z=0$ and $0\le L\le2$ the correction in \eqref{eq:endpoint} vanishes because $Q\le v/2$.
+
+\section{Spectral constraints and verifier bounds}\label{sec:spectral}
+
+The four outer variables are $(m,p,\mu,\tau)\in[0,1]\times[-1,1]\times[0,1]\times[0,1/3]$. The inner variable $X$ is either $m$ or lies in $[-w,w]$. These bounds include all $n\ge3$. All radicals in the test are nonnegative roots of polynomial expressions. The verifier covers this fixed-dimensional semialgebraic relaxation on the closed range $0\le\tau\le1/3$. The face $\tau=0$ only enlarges the set to be excluded, and the test requires no division by $\tau$.
+
+The normalized measure $\sum_i x_i^2\delta_{x_i}$ is a probability measure with moments $m_2,\ldots,m_6$ through degree four. Its Hankel matrix is positive semidefinite by integrating squares, as is the matrix for any subcollection of atoms. The verifier bounds the two higher moments and their combinations without introducing additional outer variables. Their combination $W=\sum x_i^2(x_i^2-px_i-\tau)^2$ satisfies
+\[
+0\le W\le\min\{v/2,\ R_0\phi_m^2+w^2(v-\phi_m^2)\},
+ \qquad \phi_m=R_0-pm-\tau.
+\]
+The second bound splits off the distinguished coordinate. For the additional multiplier and the cubic gradient projection, write $u_5=m_5-m^5$ and use $|u_5|\le w u_4$ and $m^6\le m_6\le m^6+w^2u_4$. Cauchy--Schwarz for $x$ and $x^2$ after subtracting their means on the tail with weights $x_i^2$ gives
+\[
+|u_2 u_5-u_3u_4|^2\le (u_2u_4-u_3^2)(u_2w^2u_4-u_4^2).
+\]
+This is the covariance minor of the tail Hankel matrix with the preceding sixth-moment upper bound. Additionally $|Q_c|\le 2\sqrt{\mu W}/3$ by Cauchy--Schwarz on $x^2,x\phi$. Formula \eqref{eq:aux-norm} similarly bounds a sixth-degree square by the conditional variance on the remaining atoms. These bounds exploit consequences of the moment correlations. The verifier subsequently uses outward interval enclosures, which may lose further dependence between the moments; every such relaxation is used in a direction that preserves the required upper bound or necessary feasibility condition.
+
+For each subcollection, write $s_j=\sum x_i^j$ over that subcollection. The checks use
+\[
+s_3^2\le s_2s_4,\qquad s_4\le s_2^2,\qquad 2s_2s_4-s_3^2\le s_2^3 .
+\]
+The inequality $s_3^2\le s_2s_4$ is the order-one Hankel minor. For the last, normalize to $s_2=1$. Then $s_4-s_3^2=\sum_{i<j}x_i^2x_j^2(x_i-x_j)^2\le2\sum_{i<j}x_i^2x_j^2=1-s_4$. Scaling and the zero case finish the proof. In particular $0\le v\le(1-p^2)/2-\tau\le1/2$. On every tail, $s_4\le R_0s_2$ because $x_i^2\le R_0$ throughout. The code uses the moment inequalities on the full spectrum and on the tails obtained by removing $m$, or both $m$ and an independently indexed $X$. It uses $s_4\le R_0s_2$ explicitly on the tail after removing $m$. Equal-valued coordinates may have distinct indices. Additional bounds are $\mu\le R_0,\ |p|\le m,\ \phi_i^2\le v(1-\tau-x_i^2)$. The last follows from projection of the $i$-th coordinate vector away from the two orthonormal vectors $\sqrt\tau\,1,x$. This projection also gives $x_i^2+\tau\le1$.
+
+The verifiers bisect closed boxes. They discard a box on a proved infeasibility or when one admissible set of multipliers gives a strictly negative upper endpoint for the distinct group and for every surviving interval for the repeated coordinate $X$. In both implementations $\alpha=\theta(4+4L/3)$, $\chi=(6+2L)(1-\theta)$, $\beta=3+\alpha/2$, and $N=\eta p$, with rational $L,\theta,\eta$ and $0\le\theta\le1$. The values of $\alpha,\chi,\beta,k$ are used through outward interval enclosures. The baseline code tries $q=0$ and only considers $q\in\{1,1/2\}$ when $\chi>0$ and the computed lower endpoint of $b_0$ is at least $1/16$. For the baseline choices, the test that the upper endpoint of $\chi$ is positive is equivalent to $\chi>0$, since the enclosure for the zero choice is exactly zero. The extended code also admits rational $\zeta$ and the fractions $q=1/4,3/4$. For all its positive mixing fractions it requires the computed lower endpoint of $b_0$ to be at least $1/16$ and the center to lie in $[-6,6]$.
+
+The closed inner intervals cover $[-w,w]$, including both ends. The distinguished index is checked separately. After the inner support checks, the secant bound may use the smaller certified upper bound for the magnitude of negative coordinates from the surviving intervals. All earlier norm estimates using the initial $w$ remain valid. The proof uses only the sign of the upper endpoint, with no numerical tolerance. The Gram feasibility test uses Lemma~\ref{lem:gram}: with a positive upper bound for $B_{G,l}$ the verifier certifies infeasibility if a lower bound on $C_{G,l}^2/B_{G,l}$ exceeds the upper bound on $V_l$.
+
+\subsection{Additional spectral and cubic bounds}\label{sec:refinements}
+
+The extended code tightens the spectral intervals as follows. On a tail supported in $[-w,w]$, integrate squares of affine polynomials against the nonnegative weights $x_i^2(w\pm x_i)$ and $x_i^2(w^2-x_i^2)$. The two-by-two moment determinants give
+\begin{align*}
+(ws_3\pm s_4)^2&\le(ws_2\pm s_3)(ws_4\pm s_5),\\
+(w^2s_3-s_5)^2&\le(w^2s_2-s_4)(w^2s_4-s_6).
+\end{align*}
+Also $s_5^2\le s_4s_6$ by Cauchy--Schwarz. Restoring the removed atoms bounds $m_5,m_6$. Expanding $\phi$ yields
+\[
+W=m_6-2pm_5+(p^2-2\tau)\mu+2\tau p^2+\tau^2,
+\]
+which supplies another upper bound for $W$. In using a determinant to bound a quotient, the code uses strictly positive denominators or a lower bound on the quotient obtained with a positive upper endpoint of the denominator. At a zero true denominator the paired numerator vanishes, as follows from the same determinant inequality.
+
+After removing two distinct indices, the residual count is $n-2$ and its sum $s_1$ is minus the sum of the removed values. The centered Gram matrix of $x,x^2$ on the remaining indices is positive semidefinite. Scaling it by $\tau(n-2)$ gives diagonal entries $(1-2\tau)s_2-\tau s_1^2$, $(1-2\tau)s_4-\tau s_2^2$, and off-diagonal entry $(1-2\tau)s_3-\tau s_1s_2$. The nonnegative diagonals and determinant give additional necessary conditions.
+
+For a repeated group, let $a_0,b_1$ be the values of two distinct named indices and let $\sigma$ bound the absolute values on their complement. The polynomial $P_*(x)=x(x-a_0)(x-b_1)$ contracts against $y_{iil}$ to $(kp-a_0-b_1)d_l$ by the gradient condition and the zero linear trace. It vanishes at both named indices. On the complement the sum of its squared values is bounded by
+\begin{multline*}
+\min\big\{(|a_0|+\sigma)^2(s_4-2b_1s_3+b_1^2s_2),\\
+          (|b_1|+\sigma)^2(s_4-2a_0s_3+a_0^2s_2)\big\}.
+\end{multline*}
+This follows by bounding either factor $|x-a_0|$ or $|x-b_1|$ pointwise. Add $2P_*(X)^2$ if $l$ lies in the complement. Applying weighted Cauchy--Schwarz with $3/M_i=1+2\delta_{il}$ and dividing by $(kp-a_0-b_1)^2$ when positive gives a further upper bound for $3d_l^2/N_l$. This applies in particular to the distinguished index and the repeated group's index $l$ when they are distinct.
+
+For a distinct triple, let $s_{\rm all}$ and $v_{\rm all}$ be its sum and squared sum. The cost outside the common constant equals
+\[
+\frac{\chi v_{\rm all}-\beta(s_{\rm all}-\ell/\beta)^2+\ell^2/\beta}{3}.
+\]
+With no named atom in the triple, its squared sum is bounded by $\min(s_2,\sqrt{3s_4})$ on the tail. With one named atom, subdivide the possible sum $s$ of the other two atoms into closed intervals. If their squared sum is $v_2$, their third and fourth power sums are $s(3v_2-s^2)/2$ and $v_2^2/2+s^2(v_2-s^2/2)$. These identities follow by eliminating their product using $(s^2-v_2)/2$. Subtracting these moments from the tail and applying its necessary conditions can lower the upper endpoint of $v_2$ whenever the entire discarded interval is infeasible. Apply the displayed cost bound on the surviving intervals, using the largest upper bound across all cases. The code may also condition on the signed coordinate of second-largest magnitude at a distinct index. On the tail after removing $m$, its squared magnitude lies between $s_4/s_2$ for $s_2>0$ and $w^2$. Both signs are covered and, after removing this atom, the new tail cap is the smallest of its magnitude, $\sqrt{s_2}$ and $s_4^{1/4}$ using the new tail moments. The triple test then also covers the case containing both named atoms by binning the third coordinate and checking the remaining moments.
+
+\subsection{A weighted repeated-group bound}\label{sec:weighted}
+
+The mixed-square estimate behind \eqref{eq:repeated}, with the endpoint substitutions, bounds the contribution including $H_*N_l$ by
+\[
+D_l^\sharp d_l^2-\frac13\sum_i M_i\big[\gamma+4b_0(x_i-\xi)^2\big]y_{iil}^2,
+\quad D_l^\sharp=3\alpha k-\Pi_{T_*}(X),
+\]
+where $\gamma=-3(H_*+C_q)$ and $\xi=(s_q-X)/2$. Assume $\gamma,b_0,D_l^\sharp>0$. For arbitrary rational $a_w,c_w,\vartheta$, set $b_w=1-a_w(kp-2\xi)$ and $P_w(x)=x(a_w\delta^2+b_w\delta+c_w)$ with $\delta=x-\xi$. The coefficients of $x^3,x^2$ obey $a_wkp-2a_w\xi+b_w=1$, so the zero linear trace and \eqref{eq:variational} give $\sum_i P_w(x_i)y_{iil}=d_l$. By Cauchy--Schwarz an upper bound $U_*$ on
+\[
+\sum_i\frac{3}{M_i}\frac{P_w(x_i)^2}{\gamma+4b_0(x_i-\xi)^2}
+\]
+gives a group upper bound $-\gamma(1-D_l^\sharp U_*)N_l/3$ whenever $D_l^\sharp U_*<1$. For each named index, including $l$, use its exact factor $3/M_i$. On the residual tail the factor is one, and Cauchy--Schwarz gives
+\[
+\frac{(a_w\delta^2+b_w\delta+c_w)^2}{\gamma+4b_0\delta^2}
+\le \frac{(c_w-\vartheta\delta)^2}{\gamma}
+   +\frac{(a_w\delta+b_w+\vartheta)^2}{4b_0}.
+\]
+After multiplying by $x^2$ the sums on the right use only the second, third and fourth tail moments. Floating-point minimization proposes $a_w,c_w,\vartheta$, which are rounded to dyadic rationals. Every bound used for acceptance is recomputed with outward integer arithmetic.
+
+\section{Reproducing the certificates}\label{sec:reproduction}
+
+The C++17 sources \texttt{check\_gap.cpp} and \texttt{check\_gap2.cpp} implement the interval tests with signed integer endpoints in units of $2^{-22}$. Multiplication, division, and squaring use outward rounding by integer quotient and remainder. Square roots are bracketed by integer square comparisons, with a floating-point estimate used to initialize the integer search. The checked endpoint magnitudes are below $2^{31}$, so their products fit in signed 64-bit arithmetic. Each subdivision covers a box by closed children. A box left unresolved or an arithmetic exception causes the run to fail.
+
+Run \texttt{python3 check\_gap.py} in \texttt{anc/} for the baseline certificate. The driver checks the tensor contractions and scalar expansions with exact rational arithmetic, compiles the verifier, and invokes it with arguments \texttt{3 8 0 3}, representing $t_b=3/8$ and $0\le\tau\le1/3$. The certificate output is
+\begin{verbatim}
+COVERED cells=9518711 excluded=4592746 empty=166610 depth=38
+\end{verbatim}
+The counts satisfy $9{,}518{,}711=2(4{,}592{,}746+166{,}610)-1$. A serial local replay took 7 min 11 s.
+
+For the extended certificate, run the following command from the same directory.
+\begin{verbatim}
+python3 check_gap2.py --target 77/200 --jobs 4 --parts 128 --depth 48
+\end{verbatim}
+The driver runs exact rational checks on the PMD(2) Gram and trace formulas, the weighted row bound, and related identities, and then compiles the verifier. It splits the distinguished coordinate $m$ into the $128$ closed intervals $[j/128,(j+1)/128]$, $j=0,\ldots,127$, which cover $[0,1]$. Each job starts with the full ranges of the other three outer coordinates from Section~\ref{sec:spectral}. The reported run closed all boxes with the unconditioned tests: at $t=77/200$ the optional depth-20 refinement is disabled and the maximum depth $31$ stays below the limit $48$, so the second-atom conditioning of Section~\ref{sec:refinements} is never invoked. The exact-check and coverage lines are shown below, with the measured time appended by the driver as \texttt{wall\_seconds}.
+{\scriptsize
+\begin{verbatim}
+EXACT PMD2 spectra=12 weighted_trials=60 offdiagonal=passed
+COVERED t=77/200 parts=128/128 cells=9681236 excluded=4734913 empty=105769 depth=31
+\end{verbatim}
+}
+Here \texttt{cells} counts visited outer boxes, \texttt{empty} counts terminal boxes discharged by the outer spectral checks, and \texttt{excluded} counts terminal boxes discharged by subsequent checks. The maximum outer depth within a partition is \texttt{depth}. The extended counts satisfy $9{,}681{,}236=2(4{,}734{,}913+105{,}769)-128$. A local independent replay on 30 November 2026 with four jobs took 10 min 20 s. The reported wall times for the extended certificate measure the interval jobs after the rational checks and compilation.
+
+The ancillary file \texttt{SHA256SUMS} lists the digests for both drivers and both C++ sources. The C++ source digests are
+\begin{center}
+\small
+\begin{tabular}{l}
+\texttt{check\_gap.cpp}\\
+\texttt{639036bb92e8a3dc83977262f5fae6a7d67aff15e2f857e222548102815723db}\\[2pt]
+\texttt{check\_gap2.cpp}\\
+\texttt{14046d08b2cf51047bb556a52d833118437c89a5f477591ad47dbe16f0a2987a}
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+For $n=1$, minimality gives $S=0$. For $n=2$, the principal curvatures are $\lambda,-\lambda$ with $\lambda^2=S/2>0$. The two independent zero traces of $\mathcal H_{iil}$ force $\mathcal H_{11l}=\mathcal H_{22l}=0$ for each $l$, which exhausts the symmetric cubic in dimension two. Simons' identity then gives $S=n$, contrary to the hypothesis.
+
+For $n\ge3$, suppose $0<t\le T_*$. The limiting array supplied by the maximum principle has its spectrum in the covered domain. For $0<t\le t_b$ the baseline certificate gives strictly negative upper bounds for every cubic group at $t_b$, and Section~\ref{sec:exclusion} transfers these bounds to $t$. For $t_b\le t\le T_*$ the extended certificate verifies the strict bounds using \eqref{eq:endpoint} and the penalty at $T_*$. In each range the total cubic mass is one, so the corresponding group bounds force the scalar test to be strictly negative, contradicting its nonnegativity. Therefore $t>77/200$, and $S/n=1/(1-t)>200/123$.
+\end{proof}
+
+\section{Relation to earlier work}
+
+Cheng--Li--Wei--Yin~\cite[\S~3]{CLWY} use the test function $F=Sf_4/4-7f_3^2/30$, the limiting-array framework, and the basic tensor constraints used here. PMD(2) and the interval certificates give the uniform threshold $200n/123$ for complete hypersurfaces with constant $S$. Version~1 of the preprint by Cheng--Li--Wei~\cite{CLWY} gives a larger threshold for $n=4$ and a smaller one for $n=5$ compared with $200n/123$. Both v1 thresholds exceed the baseline value $8n/5$. Table~\ref{tab:comparison} records these bounds and results with other pinching hypotheses.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.41\linewidth}
+                >{\raggedright\arraybackslash}p{.49\linewidth}}
+\toprule
+Work & Bound for $S>n$ or related result \\
+\midrule
+Suh--Yang~\cite{SuhYang} & $S>10n/7$ for closed hypersurfaces \\
+R.~Chen~\cite{Chen} & $S>85n/59$ for closed hypersurfaces, $n\ge4$ \\
+Cheng--Li--Wei (v1)~\cite{CLWY} & For complete hypersurfaces: $S/n>50000/29609$ for $n=4$ and $S/n>100000/61983$ for $n=5$ \\
+Cheng--Li--Wei--Yin (v2)~\cite{CLWY} & $S>3n/2$ for complete hypersurfaces, $n\ge4$ \\
+Cheng--Wei--Yamashiro~\cite{CWY} & $S>1.8252n-0.712898$ for complete hypersurfaces with constant $f_3$, $n\ge5$ \\
+Ge--Tan--Yan--Zhang~\cite{GTYZ} & $S\ge2n$ for closed connected hypersurfaces with constant $f_3$, $n\ge5$ \\
+Guan~\cite{Guan} & $S\ge2n$ for closed oriented hypersurfaces with constant $f_3$, $n\ge3$ \\
+Ding--Xin~\cite{DingXin}, Xu--Xu~\cite{XuXu}, Lei--Xu--Xu~\cite{LeiXuXu} & Pinching results for closed hypersurfaces allowing $S$ to vary \\
+This paper & $S>200n/123$ for complete hypersurfaces with constant $S$ ($200/123\approx1.626$) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison for minimal hypersurfaces of $S^{n+1}(1)$. The gap bounds assume constant $S>n$. The Ding--Xin, Xu--Xu, and Lei--Xu--Xu row concerns pinching without assuming $S$ constant.}
+\label{tab:comparison}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Chen} R.~Chen, \emph{An improved second pinching theorem for minimal hypersurfaces with constant scalar curvature in spheres}, arXiv:2609.17586 (2026).
+
+\bibitem{CLWY} Q.-M.~Cheng, F.~Li, G.~Wei, and J.~Yin, \emph{An improved result on Chern conjecture}, arXiv:2610.05276v2 (2026). Version~1, arXiv:2610.05276v1 (2026), is by Q.-M.~Cheng, F.~Li, and G.~Wei.
+
+\bibitem{CWY} Q.-M.~Cheng, G.~Wei, and T.~Yamashiro, \emph{The second gap of the scalar curvature of complete minimal hypersurfaces}, Comm. Anal. Geom. \textbf{33} (2025), no.~3, 623--636. Preprint version: \emph{Chern conjecture on minimal hypersurfaces}, arXiv:2104.14057 (2021).
+
+\bibitem{DingXin} Q.~Ding and Y.~L.~Xin, \emph{On Chern's problem for rigidity of minimal hypersurfaces in the spheres}, Adv. Math. \textbf{227} (2011), no.~1, 131--145. DOI: \href{https://doi.org/10.1016/j.aim.2011.01.018}{10.1016/j.aim.2011.01.018}.
+
+\bibitem{GTYZ} J.~Ge, H.~Tan, W.~Yan, and Y.~Zhang, \emph{The second gap and rigidity in Chern's conjecture with constant cubic trace}, arXiv:2609.27661 (2026).
+
+\bibitem{Guan} S.~Guan, \emph{The second gap for minimal hypersurfaces in the unit sphere with constant cubic trace}, arXiv:2609.26852 (2026).
+
+\bibitem{LeiXuXu} L.~Lei, H.~Xu, and Z.~Xu, \emph{On Chern's conjecture for minimal hypersurfaces in spheres}, arXiv:1712.01175v1 (2017).
+
+\bibitem{Omori} H.~Omori, \emph{Isometric immersions of Riemannian manifolds}, J. Math. Soc. Japan \textbf{19} (1967), 205--214.
+
+\bibitem{PengTerng} C.~K.~Peng and C.~L.~Terng, \emph{The scalar curvature of minimal hypersurfaces in spheres}, Math. Ann. \textbf{266} (1983), 105--113.
+
+\bibitem{Simons} J.~Simons, \emph{Minimal varieties in Riemannian manifolds}, Ann. of Math. (2) \textbf{88} (1968), 62--105.
+
+\bibitem{SuhYang} Y.~J.~Suh and H.~Y.~Yang, \emph{The scalar curvature of minimal hypersurfaces in a unit sphere}, Commun. Contemp. Math. \textbf{9} (2007), no.~2, 183--200. DOI: \href{https://doi.org/10.1142/S021919970700237X}{10.1142/S021919970700237X}.
+
+\bibitem{XuXu} H.~Xu and Z.~Xu, \emph{On Chern's conjecture for minimal hypersurfaces and rigidity of self-shrinkers}, J. Funct. Anal. \textbf{273} (2017), no.~11, 3406--3425. DOI: \href{https://doi.org/10.1016/j.jfa.2017.08.020}{10.1016/j.jfa.2017.08.020}.
+
+\bibitem{YangCheng} H.~C.~Yang and Q.-M.~Cheng, \emph{Chern's conjecture on minimal hypersurfaces}, Math. Z. \textbf{227} (1998), 377--390.
+
+\bibitem{Yau} S.-T.~Yau, \emph{Harmonic functions on complete Riemannian manifolds}, Comm. Pure Appl. Math. \textbf{28} (1975), 201--228.
+
+\end{thebibliography}
+
+\bigskip
+\noindent OpenAI Codex assisted with computations and manuscript preparation. GPT-6 Pro and Claude Opus provided referee-style reviews.
+
+\end{document}
