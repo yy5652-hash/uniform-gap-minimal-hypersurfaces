@@ -2,7 +2,7 @@
 
 **Yi Yu**
 
-Zenodo: DOI to be added after the record is published.
+Zenodo: [doi:10.5281/zenodo.24698499](https://doi.org/10.5281/zenodo.24698499) (version 1.0; all versions: [doi:10.5281/zenodo.24698498](https://doi.org/10.5281/zenodo.24698498))
 
 Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. We prove that $S>n$ implies $S>200n/123$. In dimensions $n\ge3$, a limiting form of the Omori–Yau maximum principle and tensor projection inequalities reduce the proof to two exhaustive outward-rounded interval certificates in four spectral variables. The degree-two polynomial multiplier bound on diagonals, PMD(2), and a uniform endpoint estimate extend the exclusion to $t=77/200$, where $t=(S-n)/S$. Dimensions one and two are treated directly. The accompanying verifiers and rational checks reproduce the calculation.
 
