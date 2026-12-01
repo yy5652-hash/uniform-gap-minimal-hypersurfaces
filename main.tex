@@ -4,32 +4,41 @@
 \usepackage{array,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={A dimension-independent gap S > 200n/123 for complete minimal hypersurfaces of the sphere with constant scalar curvature},
-  pdfauthor={Yi Yu}
+  pdftitle={A dimension-independent gap S > 500n/307 for complete minimal hypersurfaces of the sphere with constant scalar curvature},
+  pdfauthor={Yi Yu, New York University}
 }
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\diag}{diag}
 \allowdisplaybreaks[1]
 
-\title{A dimension-independent gap $S>200n/123$ for complete minimal hypersurfaces of the sphere with constant scalar curvature}
-\author{Yi Yu\\New York University}
+\title{A dimension-independent gap $S>500n/307$ for complete minimal hypersurfaces of the sphere with constant scalar curvature}
+\author{Yi Yu, New York University}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. We prove that $S>n$ implies $S>200n/123$. In dimensions $n\ge3$, a limiting form of the Omori--Yau maximum principle and tensor projection inequalities reduce the proof to two exhaustive outward-rounded interval certificates in four spectral variables. The degree-two polynomial multiplier bound on diagonals, PMD(2), and a uniform endpoint estimate extend the exclusion to $t=77/200$, where $t=(S-n)/S$. Dimensions one and two are treated directly. The accompanying verifiers and rational checks reproduce the calculation.
+Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. We prove that $S>n$ implies $S>500n/307$. For $3\le n\le12$ we obtain $S>400n/233$. A limiting form of the Omori--Yau maximum principle reduces the proof to tensor inequalities and exhaustive spectral certificates with outward integer rounding. Both certificates use only degree-two diagonal polynomial witnesses. At $t=(S-n)/S=193/500$, the uniform certificate uses a reciprocal-integer hull, centered residual covariance, and terminal bounds for conditioned spectra and repeated rows. Finite-count moment constraints, a sharper tensor metric, and strengthened repeated-row tests extend the coverage to $t=167/400$ in dimensions three through twelve. The ancillary files contain the verifiers and exact rational checks.
 \end{abstract}
 
 \begin{theorem}\label{thm:gap}
-Let $n\ge1$ and let $M^n\subset S^{n+1}(1)$ be a complete smooth minimal hypersurface without boundary. If $S=|h|^2$ is constant and $S>n$, then $S>200n/123$.
+Let $n\ge1$ and let $M^n\subset S^{n+1}(1)$ be a complete smooth minimal hypersurface without boundary. If $S=|h|^2$ is constant and $S>n$, then $S>500n/307$.
 \end{theorem}
 
-The Gauss equation gives scalar curvature $n(n-1)-S$. The theorem applies in particular to closed hypersurfaces. Set $t=(S-n)/S$, $t_b=3/8$ and $T_*=77/200$. A monotonicity argument and the baseline certificate at $t_b$ exclude $0<t\le t_b$. The PMD(2) certificate at $T_*$ uses a bound uniform over $[t_b,T_*]$. All tensor norms count ordered indices.
+\begin{proposition}\label{prop:finite}
+Under the hypotheses of Theorem~\ref{thm:gap}, if $3\le n\le12$, then $S>400n/233$.
+\end{proposition}
+
+In dimension three, the stronger complete-case implication $S>3\Rightarrow S\ge6$ is due to Cheng~\cite{Cheng1990}. We retain the $n=3$ computation to give a common presentation of the certificates.
+
+The Gauss equation gives scalar curvature $n(n-1)-S$. Both results apply in particular to closed hypersurfaces. Set $t=(S-n)/S$ and $t_b=3/8$. A monotonicity argument and the baseline certificate at $t_b$ exclude $0<t\le t_b$. On the remaining interval the verifier uses bounds uniform in $t\in[t_b,T_*]$, taking $T_*=193/500$ or $167/400$ as appropriate. All tensor norms count ordered indices.
+
+Both certificates use only degree-two witnesses. The uniform improvement uses a reciprocal-integer hull and centered residual covariance, together with the terminal tests in Section~\ref{sec:uniform-replay}. The finite-dimensional improvement uses finite-count moment bounds, the sharper tensor metric in \eqref{eq:y-metric}, and strengthened repeated-row tests.
 
 \section{Curvature identities and the maximum principle}
 
@@ -76,7 +85,7 @@ Consequently $|K|^2-|U|^2=\tfrac34\sum_{ik} r_{ik}^2$. Minimality, the Hessian o
 \]
 The corrections in the two traces of $U$ are the sums of $r_{ik}/2$ with the respective trace weights. For the last, $\sum \mathcal H_{ijk}K_{ijkl}=0$ and the correction is $3\sum_i \mathcal H_{iil}r_{il}/2$, equal to $3\lambda_lD_l/2$ by the two zero traces of $\mathcal H$.
 
-Choose $k=7/5$ and $F=S f_4/4-k f_3^2/6$. The test function comes from Yang--Cheng~\cite{YangCheng}, with this coefficient and the limiting-array argument as in Cheng--Li--Wei--Yin~\cite[\S~3]{CLWY}. On a complete Riemannian manifold with Ricci curvature bounded below, the Omori--Yau Laplacian maximum principle states that a $C^2$ function $F$ bounded above admits a sequence of points $P_j$ with
+Choose $k=7/5$ and $F=S f_4/4-k f_3^2/6$. The test function comes from Yang--Cheng~\cite{YangCheng}, with this coefficient and the limiting-array argument as in Cheng--Li--Wei--Yin~\cite[\S~3]{CLWYv2}. On a complete Riemannian manifold with Ricci curvature bounded below, the Omori--Yau Laplacian maximum principle states that a $C^2$ function $F$ bounded above admits a sequence of points $P_j$ with
 \[
 F(P_j)>\sup_M F-1/j,\qquad
  |\nabla F|(P_j)<1/j,\qquad \Delta F(P_j)<1/j .
@@ -114,7 +123,7 @@ The gradient condition and the Laplacian condition give
 \end{equation}
 To obtain these relations, differentiate $\operatorname{tr}((h_{ij})^s)$, meaning the trace of the matrix power. Its derivative is $s\operatorname{tr}(h^{s-1}\nabla h)$ in matrix notation. The product rule gives $\Delta f_3=3(n-S)f_3+6C_{\mathrm{PT}}$ and $\Delta f_4=4(n-S)f_4+4(2A+B_{\mathrm{PT}})$, with $\nabla_l f_3=3D_l$. This yields $\Delta F=t S^4 L_F$.
 
-\section{The degree-two polynomial multiplier bound on diagonals (PMD(2))}\label{sec:pmd}
+\section{Degree-two diagonal polynomial multipliers (PMD(2))}\label{sec:pmd}
 
 Identify a vector with its diagonal matrix when used as a two-tensor. Put $T(P_1,P_2)=\Sym(P_1\otimes P_2)$. Contraction of the six placements of a pair gives
 \begin{equation}\label{eq:gram}
@@ -314,7 +323,7 @@ For $t_b\le t\le T_*$, this gives
 \widehat{\mathcal E}(t)\le H_*:=\widehat{\mathcal E}(T_*)
      +\max(0,C_*)\left(\frac{1}{t_b}-\frac{1}{T_*}\right).
 \end{equation}
-The linear difference is nonpositive, and $0\le 1/t-1/T_*\le 1/t_b-1/T_*$. Also $\Pi_t(X)\ge\Pi_{T_*}(X)$. Thus in the group estimates it suffices to use $H_*$ and $\Pi_{T_*}$. For $N=Z=0$ and $0\le L\le2$ the correction in \eqref{eq:endpoint} vanishes because $Q\le v/2$.
+The linear difference is nonpositive, and $0\le 1/t-1/T_*\le 1/t_b-1/T_*$. Also $\Pi_t(X)\ge\Pi_{T_*}(X)$. Thus in the group estimates it suffices to use $H_*$ and $\Pi_{T_*}$. For $N=Z=0$ and $0\le L\le3$ the correction in \eqref{eq:endpoint} vanishes because $Q\le v/2$ and $L^2/2-3/2-L\le0$.
 
 \section{Spectral constraints and verifier bounds}\label{sec:spectral}
 
@@ -343,7 +352,7 @@ The closed inner intervals cover $[-w,w]$, including both ends. The distinguishe
 
 \subsection{Additional spectral and cubic bounds}\label{sec:refinements}
 
-The extended code tightens the spectral intervals as follows. On a tail supported in $[-w,w]$, integrate squares of affine polynomials against the nonnegative weights $x_i^2(w\pm x_i)$ and $x_i^2(w^2-x_i^2)$. The two-by-two moment determinants give
+The extended code tightens the spectral intervals by localizing the tail measure. On a tail supported in $[-w,w]$, integrate squares of affine polynomials against the nonnegative weights $x_i^2(w\pm x_i)$ and $x_i^2(w^2-x_i^2)$. The two-by-two moment determinants give
 \begin{align*}
 (ws_3\pm s_4)^2&\le(ws_2\pm s_3)(ws_4\pm s_5),\\
 (w^2s_3-s_5)^2&\le(w^2s_2-s_4)(w^2s_4-s_6).
@@ -388,9 +397,251 @@ gives a group upper bound $-\gamma(1-D_l^\sharp U_*)N_l/3$ whenever $D_l^\sharp 
 \]
 After multiplying by $x^2$ the sums on the right use only the second, third and fourth tail moments. Floating-point minimization proposes $a_w,c_w,\vartheta$, which are rounded to dyadic rationals. Every bound used for acceptance is recomputed with outward integer arithmetic.
 
+\section{Higher-degree diagonal multipliers}\label{sec:higher}
+
+Let $\mathsf G_{ij}=\sum_{ab}y_{abi}y_{abj}$ and $c_j=\sum_i x_i^j \mathsf G_{ii}$, so $c_0=1$, $c_1=c$ and $c_2=a$. PMD($d$) uses $T(1,x^j)$ for $0\le j\le d$ and $T(x,x^j)$ for $1\le j\le d$. All powers are componentwise and $x^0=1$. The two diagonal traces give
+\[
+ b_{0j}=-tm_{j+1}/2,\qquad
+ b_{1j}=\{m_{j+2}-pm_{j+1}-(1-t)\tau m_j\}/2-tc_j.
+\]
+By \eqref{eq:gram}, the entry between rows $(i,j)$ and $(a,b)$ is
+\[
+ 6M_{ij,ab}=m_{i+a}m_{j+b}+m_{i+b}m_{j+a}+4m_{i+j+a+b}.
+\]
+The square expansion \eqref{eq:pmd} and the independent-submatrix argument give $P\ge\mathbf b^TM^+\mathbf b$ even for repeated eigenvalues. This describes the full seven-row PMD(3) and nine-row PMD(4) bounds. Their inputs extend through $m_8,c_3$ and $m_{10},c_4$, respectively. The experimental verifiers implement higher-degree choices in these spaces.
+
+\subsection{Supplementary cubic witnesses}
+
+The cubic witnesses are supplementary to both proofs.
+
+Write $g_i=G(x_i)$, using the polynomial introduced immediately before Lemma~\ref{lem:gram}, namely
+\[
+ g_i=x_i^3-kp x_i^2-(\mu-kp^2)x_i-\tau(1-k)p .
+\]
+Since $m_1=0,m_2=1$, its constant and linear traces vanish. From \eqref{eq:variational}, $\sum_i g_i y_{iil}=0$. Use the notation
+\[
+ g_j^*=\sum_i x_i^j g_i,\quad H_g=\sum_i g_i^2,\quad
+ V_g=\sum_i x_i^2g_i^2,\quad C_g=\sum_i x_i^2\phi_i g_i,\quad
+ J_g=\sum_i x_i g_i^2 .
+\]
+In particular $g_2^*=\phi\cdot g$ and $g_3^*=H_g+kp g_2^*$, by orthogonality to $1,x$. For higher moments, expand $g_j^*=m_{j+3}-kp m_{j+2}-a_gm_{j+1}-b_gm_j$. Here $a_g=\mu-kp^2$ and $b_g=\tau(1-k)p$, and
+\[
+ V_g=g_5^*-kp g_4^*-a_g g_3^*-b_g g_2^*,\quad
+ C_g=g_4^*-p g_3^*-\tau g_2^*,\quad J_g=g_4^*-kp g_3^*-a_g g_2^* .
+\]
+
+Add $K T(x,g)$ to $\mathcal D_0$ of Section~\ref{sec:endpoint}. The trace contraction is $g_2^*/2-t\sum_i g_i\mathsf G_{ii}$. Its squared norm is $(H_g+4V_g)/6$. In the order $T(x,\phi),T(x,x),T(1,\phi),R,E$, the cross entries are
+\[
+ (g_2^*+4C_g)/6,\quad 2g_3^*/3,\quad
+ 2(g_3^*-p g_2^*)/3,\quad 2g_2^*/3,\quad 0 .
+\]
+These all follow by substitution in \eqref{eq:gram}. The $\mathcal Y(\mathbf e)$ pairing vanishes by the three zero row contractions. The directions $R,E,T(1,g)$ are mutually orthogonal and orthogonal to $\mathcal Y(\mathbf e)$. Indeed \eqref{eq:gram} gives pairings with $T(1,g)$ proportional to $g\cdot x$ or $g\cdot1$ for $R,E$, and the $\mathcal Y$ pairing is $\sum_l e_l\sum_i g_i y_{iil}/2$. The contraction of $u$ with $T(1,g)$ is zero. Thus its squared-norm gain is the squared pairing of $\mathcal D_0+KT(x,g)$ with $T(1,g)$ divided by $(n+4)H_g/6$. In terms of $Z=\zeta\tau$ this is
+\[
+ \Gamma_g=\frac{\tau\{4[L(g_3^*-p g_2^*)+Ng_2^*+KJ_g]+\zeta(1+4\tau)g_2^*\}^2}
+ {6(1+4\tau)H_g}.
+\]
+When $H_g=0$ this direction is zero and its gain is taken to be zero. The checker may subtract a lower bound on the gain, computed with an upper bound on the denominator when the latter is positive. The zero case is safe since the true numerator vanishes there.
+
+Set $f_0=Lv+Np$. In the scalar test, the cubic change to the common constant before endpoint correction is $-4\tau K g_2^*/(1+4\tau)+C_K/t$, where
+\[
+\begin{aligned}
+ C_K={}&-K g_2^*+2K\langle\mathcal D_0,T(x,g)\rangle
+  +K^2\|T(x,g)\|^2-\Gamma_g\\
+ &-\frac{8\tau K g_2^*(2f_0+K g_2^*)}{3(1+4\tau)} .
+\end{aligned}
+\]
+The linear and inverse-$t$ parts in the last projection result from replacing $f_0$ by $f_0+K g_2^*$ in the $R$ square. The remaining cubic change is $2K\sum_i g_i\mathsf G_{ii}$.
+
+For interval evaluation let $b_1$ be a signed coordinate of second largest magnitude at a distinct index and let $[-P_-,P_+]$ enclose the remaining coordinates. Then $x\le m$ and $x-b_1$ has the opposite weak sign to $b_1$ for residual $x$ (either choice is valid when $b_1=0$). Choose $d=P_+$ when the coefficient of $x-d$ in $2K(x-m)(x-b_1)(x-d)$ is nonnegative, and $d=-P_-$ otherwise. This product is nonpositive everywhere on the spectrum and zero at the named indices. Subtracting it from $2Kg(x)$ gives a quadratic majorant, whose coefficients are
+\[
+ 2K(m+b_1+d-kp),\qquad
+ -2K(mb_1+(m+b_1)d+a_g),\qquad 2K(mb_1d-b_g).
+\]
+Add these to $\chi,2\ell$ and the common constant, respectively, and require the new $\chi\ge0$. A repeated group with singleton $X$ can retain one third of the nonpositive remainder evaluated at $X$. For a distinct triple the code can also evaluate the original cubic using a bound for its sum of cubes together with its sum and sum of squares. Both upper bounds follow from $\mathsf G_{ii}$ distributing a group's mass equally over the three slots, with multiplicities counted.
+
+\subsection{Supplementary quartic witnesses and the row penalty}\label{sec:quartic}
+
+Both proofs use $K=H=0$. The tensor metric and row bounds below also apply to these quadratic witnesses.
+
+Let $q(x)=x^2(x-m)(x-b_1)$ and $Q_4=T(x,q)$. Add $H Q_4$ to $\mathcal D_1=\mathcal D_0+K T(x,g)$. Write $q_j=\sum_i x_i^j q(x_i)$. If $s_j$ denotes the remaining power sums, $q_j=s_{j+4}-(m+b_1)s_{j+3}+mb_1s_{j+2}$ because $q$ vanishes at both named indices. The row norm and the projections have the following entries, each obtained from \eqref{eq:gram}.
+\[
+\begin{aligned}
+ 6\|Q_4\|^2&=\sum_i q(x_i)^2+q_1^2+4\sum_i x_i^2q(x_i)^2,\\
+ 6\langle Q_4,R\rangle&=q_0+4q_2,\\
+ 6\langle Q_4,E\rangle&=4q_1,\\
+ 6\langle Q_4,T(1,g)\rangle&=4\sum_i x_i g_i q(x_i).
+\end{aligned}
+\]
+The other entries follow from \eqref{eq:gram} by the same expansions. For $j=0,2$ the squared-polynomial moments are
+\[
+ \sum_i x_i^j q(x_i)^2=q_{j+4}-(m+b_1)q_{j+3}+mb_1q_{j+2}.
+\]
+If $q$ has a common sign on the support, summation gives $\|q\|^2\le(\sup|q|)|q_0|$. Since $q$ vanishes at the named indices, the support bound gives
+\[
+ \sum_i x_i^2q(x_i)^2\le\max(P_+,P_-)^2\|q\|^2.
+\]
+These inequalities give additional upper bounds for the row norm. The contraction with $u$ is $(\phi\cdot q+t\tau q_0)/2-t\sum_i q(x_i)\mathsf G_{ii}$. Consequently the change in the unprojected scalar test is
+\[
+ -H\tau q_0+2H\sum_i q(x_i)\mathsf G_{ii}
+ +\{-H\phi\cdot q+2H\langle\mathcal D_1,Q_4\rangle+H^2\|Q_4\|^2\}/t.
+\]
+With $r_q=H\langle Q_4,R\rangle$ and $e_q=H\langle Q_4,E\rangle$, the two projection squares add
+\[
+ -\frac{6\tau r_q}{1+4\tau}
+ -\frac{\tau[8(f_0+K g_2^*)r_q+6r_q^2]}{t(1+4\tau)}
+ -\frac{\tau^2(4Ne_q+3e_q^2)}{t(1+2\tau)} .
+\]
+This is the difference of squares with pairings $t/2+2(f_0+K g_2^*)/3$ and $2N/3$, using the two norms in Section~\ref{sec:endpoint}. If the $T(1,g)$ direction is used, include $4H\sum_i x_i g_iq(x_i)$ inside the braces for $\Gamma_g$. The quartic diagonal cost is bounded by the maximum of $2Hq$ on the spectrum, evaluating the named atoms at zero and covering the residual range with closed intervals. For a repeated group, replace one third of this maximum by an upper bound for $2Hq(X)$.
+
+To bound the contribution of $\mathcal Y$, its norm has the exact formula
+\begin{equation}\label{eq:y-metric}
+ \|\mathcal Y(\mathbf e)\|^2=(\|\mathbf e\|^2+3\mathbf e^T\mathsf G\mathbf e)/4 .
+\end{equation}
+Expand the four placements of $\mathbf e$. Equal placements contribute $\|y\|^2\|\mathbf e\|^2$, and each unequal pair contributes $\mathbf e^T\mathsf G\mathbf e$. The residual after the diagonal projections pairs with $\mathcal Y(\mathbf e)$ as $-\mathbf f\cdot\mathbf e/2$ where
+\[
+ f_l=((3+L)x_l+Z)d_l+H x_l\sum_i q(x_i)y_{iil}.
+\]
+The added term follows from the last slot in the $x$ factor of $T(x,q)$, since the placements using the $x$ trace of $y$ vanish. If $\mathsf G\preceq\diag(c_l^\sharp)$, choose $e_l=-2f_l/(1+3c_l^\sharp)$ in the squared-norm inequality. This gives a residual gain of $\sum_l \gamma_l f_l^2/4$ with $\gamma_l=4/(1+3c_l^\sharp)$. Restricting $\mathbf e$ to the head gives the analogous single-coordinate bound using $\mathsf G_{ii}$ at the distinguished index $i$.
+
+The general bound is $\mathsf G\preceq nI/(n+2)$. To verify it, rotate an arbitrary trial direction to axis~1 and write the four blocks of $y$ as $a=y_{111}$, $v_A=y_{11A}$, $B_{AB}=y_{1AB}$ and $C_{ABC}=y_{ABC}$ on the remaining axes. Counting slots gives
+\[
+ n\|y\|^2-(n+2)\mathsf G_{11}
+ =-2a^2+(n-4)\|v\|^2+(2n-2)\|B\|^2+n\|C\|^2.
+\]
+The trace-free property gives $(n-1)\|B\|^2\ge a^2$ and $(n-1)\|C\|^2\ge\|v\|^2$ by Cauchy--Schwarz on the diagonal contractions. The displayed difference is nonnegative for every $n\ge3$. To bound $\mathsf G_{ll}$ in the principal frame, the group with singleton $l$ contributes $(N_l+2y_{lll}^2)/3$. The projection away from $1,x$ gives $y_{lll}^2\le(1-\tau-x_l^2)(N_l+2y_{lll}^2)/3$, by the row traces. Solving gives a contribution at most $N_l/[1+2(\tau+x_l^2)]$. Every other group contributes at most two thirds of its mass. Thus
+\[
+ c_l^0=\max\{2/3,1/[1+2(\tau+x_l^2)]\}
+\]
+is a valid bound for $\mathsf G_{ll}$. A common convex combination of the all-coordinate and head-only gains uses the corresponding combination of their row factors $\gamma_l$.
+
+Weighted Cauchy--Schwarz gives $3(\sum_i q(x_i)y_{iil})^2\le(\|q\|^2+2q(X)^2)N_l$. Combining it with $3d_l^2\le V_l^*N_l$ in the cross term of $f_l^2$, and dropping the nonnegative square involving $H^2$, yields the penalty $\gamma_l\Pi_t(X)d_l^2$ with a loss per unit mass at most
+\[
+ \frac{\gamma_l|((3+L)X+Z)HX|}{6t_b}
+ \sqrt{V_l^*\big(\|q\|^2+2q(X)^2\big)} .
+\]
+This uses $t\ge t_b$ and remains valid when a row or a cross entry vanishes.
+
+\subsection{Odd trace blocks and endpoint transfer}\label{sec:odd-endpoint}
+
+For $i<j$, put $J=(e_i e_j^T+e_j e_i^T)/2$. The two odd rows $T(1,J)$ and $T(x,J)$ pair with $u$ as $0,-t\mathsf G_{ij}$. They have support where $i,j$ alone occur with odd multiplicity, hence different pairs and the even rows are orthogonal. Averaging the six placements gives six times their Gram entries as $n/2+2$, $1/2+x_i^2+x_j^2$, and $x_i+x_j$ for the two diagonals and the cross entry. For example, the uncrossed terms for $T(x,J),T(x,J)$ give $\|x\|^2\|J\|^2=1/2$ and the four crossed terms give $4\operatorname{tr}(\diag(x)^2 J^2)=x_i^2+x_j^2$. The Schur complement is positive by $(x_i+x_j)^2\le2(x_i^2+x_j^2)$ and $n/2+2>2$. Projecting gives the residual gain
+\[
+ \Omega=\sum_{i<j}\frac{6t^2 \mathsf G_{ij}^2}
+ {1/2+x_i^2+x_j^2-2\tau(x_i+x_j)^2/(1+4\tau)} .
+\]
+The $\mathcal Y$ test acts on the same residual. Each gain is a lower bound for its squared norm, so any common convex combination is a lower bound.
+
+For a positive dyadic cut $\delta$, write $d_G=\|\mathsf G-\diag\mathsf G\|_F$. If $d_G\ge\delta$, then $\Omega/t\ge3t_b\delta^2/(1/2+m^2+b_1^2)$ because $m,b_1$ are the two largest magnitudes and $\sum_{i<j}\mathsf G_{ij}^2=d_G^2/2$. If $d_G\le\delta$, the operator norm of the off-diagonal matrix is at most its Frobenius norm and \eqref{eq:y-metric} uses $c_l^\sharp=c_l^0+\delta$. Both cases must cover the box. The case inequalities include equality.
+
+At fixed spectrum and witness, all changes to the common scalar constant from diagonal projections and diagonal costs have the form $B+C/t$. Section~\ref{sec:endpoint} gives the bound for $\widehat{\mathcal E}$. Each additional inverse-$t$ coefficient can be transferred from $T_*$ by adding $[C]_+(1/t_b-1/T_*)$, since $1/t-1/T_*\in[0,1/t_b-1/T_*]$. This remains an upper bound when an inverse coefficient is increased by replacing a squared-norm gain with a certified lower bound. The row penalty uses $\Pi_t\ge\Pi_{T_*}$, and the quartic loss and odd gain above already use $t_b$. These estimates therefore apply on the entire closed interval $[t_b,T_*]$.
+
+Within a box all groups must share one witness and one norm weight, apart from taking minima between upper bounds on the same group contribution. Two vectors of group upper bounds can also be combined with a single weight $j/1024$ if every resulting upper endpoint is strictly negative. Indeed the two scalar tests were each nonnegative, so their convex combination is nonnegative. A convex combination of their group upper bounds bounds that combination after summing with the group masses. The code checks the same integer $j$ for every entry.
+
+\section{Spectral refinements for the new certificates}\label{sec:new-spectral}
+
+\subsection{Reciprocal dimensions and residual moments}
+
+For an interval $[a,b]$ of $\tau$ with $b>0$, the admissible positive reciprocals have $n\ge\max(3,\lceil1/b\rceil)$ and, when $a>0$, $n\le\lfloor1/a\rfloor$. Intersect with the outward enclosure of their hull, retaining zero when $a=0$. If $b=0$, retain that face. These integer operations preserve every finite dimension. For a tail of $n-r$ indices, scaling its centered Gram matrix of $x,x^2,\ldots$ by $(n-r)\tau$ gives entries
+\[
+ (1-r\tau)s_{i+j}-\tau s_i s_j .
+\]
+Indeed this is the ordinary Gram after subtracting each column mean. When no indices remain, the entries vanish. This supplies the one-index and two-index covariance tests in the uniform replay as well as the higher centered tests below.
+
+For the signed support test, suppose an additional residual index has value $z$. Removing it replaces $s_j$ by $s_j-z^j$. If the tail inequalities of Section~\ref{sec:spectral}, including its centered Gram test, exclude every $z$ in a candidate upper magnitude interval of one sign, the corresponding endpoint of the support can be lowered. Test both signs. Write the resulting support as $[-P_-,P_+]$.
+
+The additional moment constraints are Hankel matrices of $1,x,\ldots$ against each of the nonnegative weights
+\[
+ x^2,\qquad x^2(x+P_-),\qquad x^2(P_+-x),\qquad
+ x^2(P_+-x)(x+P_-) .
+\]
+Integrating a square proves positive semidefiniteness. For example, eliminating the leading entry of the Gram of $1,x,x^2$ with weight $x^2$ gives, with $A=s_2,B=s_3,C=s_4$,
+\[
+ (As_5-BC)^2\le (AC-B^2)(As_6-C^2).
+\]
+If $A=0$, the same inequality holds because the weight vanishes. The same elimination on the centered Gram of $x,x^2,x^3$ and on the Hankel Gram weighted by $x^4$ constrains $s_5,s_6$ and $s_7,s_8$, respectively. For a localizer with weight $x^r(P_+-x)(x+P_-)$ and even $r$, the determinant of the affine Gram gives
+\[
+ (P_+P_-s_{r+1}+(P_+-P_-)s_{r+2}-s_{r+3})^2
+ \le \mu_r\,[P_+P_-s_{r+2}+(P_+-P_-)s_{r+3}-s_{r+4}],
+\]
+where $\mu_r=P_+P_-s_r+(P_+-P_-)s_{r+1}-s_{r+2}\ge0$. The one-sided affine localizers give the same determinant with their respective linear weight. Use $r=0,2,4$ as needed. A zero true divisor forces its paired numerator to vanish. For the quartic row, $-P_-s_8\le s_9\le P_+s_8$ and $0\le s_{10}\le\max(P_+,P_-)^2s_8$ follow by multiplying the support bounds by $x^8$ and summing.
+
+The larger Gram tests use four columns for weight $x^2$ and three for each other weight containing $x^2$. The code proposes a polynomial $P$ of the corresponding degree and uses only the exact dyadic coefficients in the inequality $\sum_i w(x_i)P(x_i)^2\ge0$. To contract an interval for one moment, bound the other terms above and use the lower coefficient endpoint for a negative value and the upper endpoint for a positive value. The resulting piecewise-linear upper bound is convex. If both outer endpoints have negative upper bounds, convexity excludes the whole interval. With one negative endpoint, the sublevel interval attached to it can be discarded by bisection. All modifications preserve the true moment inside closed intervals.
+
+The tail Gram for the $x^2$ weights gives $D=AC-B^2\ge0$ by Cauchy--Schwarz. At fixed $(m,b_1,p,\mu)$ use $A=1-m^2-b_1^2$, $B=p-m^3-b_1^3$, $C=\mu-m^4-b_1^4$. Differentiating gives $-2z(C-3zB+2z^2A)$ in each variable $z=m,b_1$, and $-2B,A$ in $p,\mu$. A derivative of certified sign over the box allows the maximizing endpoint of that coordinate to be used, holding the others fixed. This can be applied successively since the derivative signs hold throughout the original box. A strictly negative upper bound at the resulting face proves infeasibility.
+
+\subsection{Using the residual count}
+
+For a tail of $q$ coordinates with sum $s_1$ and $q\ge2$, translate by their mean $\bar z=s_1/q$. Put $V=s_2-s_1^2/q$ and call the centered third and fourth sums $B_c,C_c$. The translation formulas are
+\[
+ B_c=s_3-\bar z(3V+q\bar z^2),\qquad
+ C_c=s_4-4\bar zB_c-\bar z^2(6V+q\bar z^2).
+\]
+At $V=0$ all centered coordinates vanish. For $V>0$ extrema of the centered cubic on the compact trace-zero sphere have at most two distinct values, since the trace and norm gradients are independent and the multiplier equation is quadratic. For multiplicities $a,q-a$ the centered values are $\pm\sqrt{V(q-a)/(aq)}$ and $\mp\sqrt{Va/(q(q-a))}$. Substitution gives absolute skewness $|q-2a|/\sqrt{qa(q-a)}$ times $V^{3/2}$. Its square equals $q/[a(q-a)]-4/q$ times $V^3$, maximized at $a=1$ or $q-1$. Hence
+\[
+ |B_c|\le \frac{q-2}{\sqrt{q(q-1)}}V^{3/2}.
+\]
+For $q=2,3$ the pairwise product sum equals $-V/2$. For three coordinates its square equals the sum of the squared pairwise products because the cross terms are a multiple of the zero trace. The two-coordinate identity holds directly. Thus $C_c=V^2/2$ in both cases. For larger $q$, the centered Gram gives $C_c\ge V^2/q+B_c^2/V$ by projecting the vector of squares onto $1$ and the centered vector. Each coordinate has square at most $(q-1)V/q$ by projecting a unit coordinate off the constant vector, giving $C_c\le(q-1)V^2/q$. Section~\ref{sec:spectral} also gives $C_c\le(V^2+B_c^2/V)/2$. For $q=0$ all sums are zero and for $q=1$ they are powers of $s_1$.
+
+For $4\le q\le11$, fix the normalized third moment at variance one and extremize the fourth moment. At a regular constrained extremum the common multiplier equation is cubic in each coordinate. If the constraints have dependent gradients, a nonzero polynomial of degree at most two vanishes on all coordinates. Consequently the extrema occur at spectra with at most three values, including repeated values. For multiplicities $a,b,c\ge1$, $a+b+c=q$, the basis
+\[
+ \left(\sqrt{\frac b{a(a+b)}},-\sqrt{\frac a{b(a+b)}},0\right),
+ \qquad
+ \left(\sqrt{\frac c{q(a+b)}},\sqrt{\frac c{q(a+b)}},
+       -\sqrt{\frac{a+b}{qc}}\right)
+\]
+has weighted norm one, weighted dot product zero and weighted trace zero. Thus combine it with coefficients $(1-u^2,2u)/(1+u^2)$, $u\in[-1,1]$, and overall sign, covering the circle. Two distinct values are represented by splitting a multiplicity into two entries with the same value. Relabeling allows sorted multiplicities. Enclosing both moments on 2,048 closed parameter intervals bounds the extremal fourth moments for each of 512 absolute-skewness bins, since overall sign leaves these quantities unchanged. The full interval between the lower and upper fourth moments is kept, including any gaps. The inverse lookup includes the whole skewness bin whenever its fourth-moment interval intersects the queried fourth-moment bins. Every attainable pair lies in both enclosures.
+
+For $z_i\in[0,U]$ of sum $A$ and $U>0$,
+\[
+ \sum_i z_i^2\le k_0U^2+(A-k_0U)^2,\qquad k_0=\lfloor A/U\rfloor .
+\]
+If two entries are interior, transfer mass between them to increase the sum of squares until one reaches an endpoint. Iterating leaves at most one interior entry and gives the displayed expression. At fixed $U$ it is continuous and nondecreasing in $A$. At fixed $A$ it is continuous at the changes of $k_0$, and on each smooth interval its derivative in $U$ is $2k_0((k_0+1)U-A)\ge0$. Thus upper endpoints for $A,U$ suffice when bounding a squared spectrum with $z_i=x_i^2$. If $U=0$, all entries vanish. Applying the same inequality to $z_i=(x_i+P_-)/(P_++P_-)$ gives $\sum_i z_i(1-z_i)\ge f(1-f)$, where $f$ is the fractional part of their sum. The latter sum in the original units is $\sum_i(P_+-x_i)(x_i+P_-)$ after multiplying by $(P_++P_-)^2$. On a single fractional-part interval the minimum of $f(1-f)$ is at an endpoint, giving the finite-count support check. If the support has zero width the test can be omitted.
+
+\subsection{Distinct triples and exact small spectra}
+
+For a distinct triple, condition on its subset of named atoms. For $r$ selected residual indices let $u_*$ be their sum and $v_*$ their squared sum. Then
+\[
+ -rP_-\le u_*\le rP_+,\qquad
+ v_*\le\min\{s_2,\sqrt{r s_4},(P_+-P_-)u_*+rP_+P_-\}.
+\]
+These bounds follow from nonnegativity, Cauchy--Schwarz, and summing the pointwise support secant, respectively. If there are $q>r$ residual indices, Cauchy--Schwarz on the complementary ones gives $v_*\le s_2-(s_1-u_*)^2/(q-r)$. For the group cost, insert each upper in $\chi(v_*+v_{\rm named})-\beta(u_*+u_{\rm named}-\ell/\beta)^2$. With a linear upper in $u_*$ the square can be completed on its support. With the complementary bound, minimizing the two nonnegative squares in $u_*$ yields the subtraction
+\[
+ \frac{\chi\beta}{\chi+\beta(q-r)}(s_1+u_{\rm named}-\ell/\beta)^2 .
+\]
+The case $\chi=0$ gives zero subtraction. Binning one or two residual values as in Section~\ref{sec:refinements} can tighten the bounds, also using the residual count and the corresponding centered moment constraints. For three residual indices the sum of cubes lies between $-P_-v_*$ and $P_+v_*$.
+
+The verifier may name a third index of largest residual magnitude. Its squared size is at least $s_4/s_2$ when $s_2>0$ and at least $s_2/q$ when the tail count $q$ is fixed and positive. These bounds follow by summing $x^4\le \max x^2\,x^2$ and $x^2\le\max x^2$, respectively. It covers both signs and uses closed subdivisions. On each surviving branch subtract its moments, bound the new residual support and add back its known powers when computing contractions. For each pair of named indices $u_1,u_2$, the polynomial $x(x-u_1)(x-u_2)$ gives the weighted bound of Section~\ref{sec:refinements}, with the third named contribution evaluated separately. If the repeated singleton is a named index, the extra square at it is still included. The distinct-triple cost is bounded for every subset of the three named indices, using only feasible residual counts. Closure requires coverage of every subinterval.
+
+In dimensions three and four, the cover can start with $m$ alone or $m,b_1$, respectively. If the other two coordinates have sum $s$ and squared sum $A$, they are $(s\pm\sqrt{2A-s^2})/2$ and their product is $(s^2-A)/2$. In dimension three the smaller residual coordinate has the larger absolute value since the sum is $-m$. In dimension four the additional moment formulas are $p=3(m+b_1)(cd-mb_1)$ and $\mu=(m^2+b_1^2)^2+A^2-2((mb_1)^2+(cd)^2)$, where $c,d$ are the two reconstructed values. These follow by expanding powers at fixed pair sums. In every dimension the head range can be restricted to $\sqrt{\tau}\le m\le\sqrt{1-\tau}$ by the average square and the coordinate projection of Section~\ref{sec:spectral}.
+
+In dimension four form the row-constraint matrix with rows $1,x,x^3-kp x^2$. Its signed cofactors give a null vector; at rank three they span its one-dimensional kernel. The minor on any three indices is their Vandermonde times the sum of the three values minus $kp$, by subtraction or division by the monic cubic with those roots. The trace-zero condition makes that factor $-x_i-kp$ for omitted index $i$. The contraction of the resulting vector with $x^2$ equals the four-value Vandermonde up to sign, by determinant expansion after removing the $x^2$ multiple from the cubic row. Thus $d_l^2$ is the squared Vandermonde times the square of the row coefficient. For a kernel vector $w$, the bound $|\sum_i x_i^2 w_i|\le\max_i|w_i|$ follows from $\sum_i x_i^2=1$. It allows the verifier to intersect the Vandermonde enclosure with the bound from the scaled kernel vector. Substituting this expression and the cofactor squares into the exact diagonal costs gives the small-row bound whenever the resulting upper cost is negative and the row has positive mass. In dimension three the ordinary trace rows have the null vector of cyclic differences. Its contraction with $x^2$ is the three-value Vandermonde up to sign. The gradient adds an independent row if its determinant, $-kp$ times that Vandermonde, is nonzero. In that case the repeated row vanishes. If the required rank cannot be certified, the inequalities for general rows still apply. All formulas allow equal values at different indices.
+
+\subsection{Direct weighted repeated-row tests}
+
+After the common constant and cubic and quartic majorants are included, denote the common contribution to a repeated row per unit mass by $H_0$. For its singleton $X$, use
+\[
+ D(z)=-3H_0-\chi(2z^2+X^2)+\beta(2z+X)^2-2\ell(2z+X).
+\]
+The group contribution is bounded above by
+\[
+ D_*d_l^2-\frac13\sum_i M_iD(x_i)y_{iil}^2,
+\]
+where $D_*$ may be taken as the positive part of the remaining coefficient of $d_l^2$. If $D>0$ on the spectrum, then any polynomial $P_0$ with $\sum_iP_0(x_i)y_{iil}=d_l$ gives
+\[
+ 3d_l^2\le
+ \left(\sum_i(3/M_i)P_0(x_i)^2/D(x_i)\right)
+ \left(\sum_i M_i D(x_i)y_{iil}^2\right).
+\]
+This follows by inserting $\sqrt{M_i D(x_i)}$ into Cauchy--Schwarz. Therefore a certified upper $U$ for the parenthesized sum with $D_* U<1$ gives a negative upper per unit mass, at most $-(1-D_*U)\min_i D(x_i)/3$.
+
+The support-based test takes $P_0(z)=z[z+a(z^2-kpz)+c]$, whose contraction follows from the gradient and linear trace. Price the named indices and the singleton separately with factor $3/M_i$. For the remaining indices bound $(P_0(z)/z)^2/D(z)$ by a quadratic polynomial plus a constant. Any proposed quadratic works when the constant is a certified upper for the difference across the 48 closed support bins. Integration with weights $z^2$ then uses the remaining moments of degrees two through four. The expression at $z=0$ uses the polynomial quotient $P_0(z)/z$.
+
+The finite-count test instead takes $P_0(z)=z^2+c_0+c_1z+c_3(z^3-kpz^2)$. Its contraction uses all three row traces. The named values use their individual positive $D$ bounds. The remainder uses the sum of $P_0^2$, expanded through moment six, divided by a certified positive lower bound for $D$ on the remaining support. The code checks $D$ over closed intervals or minimizes its scalar lower quadratic on each sign half-line using coefficient endpoints. At an interior minimum of $az^2+bz+c$, $a>0$, the lower value is $c-b^2/(4a)$; otherwise the minimum is an endpoint. Real-valued fitting proposes coefficients for both weighted tests, and the interval certificates use the rounded dyadics. All tests that reuse a witness recompute its upper bounds on the new box.
+
 \section{Reproducing the certificates}\label{sec:reproduction}
 
-The C++17 sources \texttt{check\_gap.cpp} and \texttt{check\_gap2.cpp} implement the interval tests with signed integer endpoints in units of $2^{-22}$. Multiplication, division, and squaring use outward rounding by integer quotient and remainder. Square roots are bracketed by integer square comparisons, with a floating-point estimate used to initialize the integer search. The checked endpoint magnitudes are below $2^{31}$, so their products fit in signed 64-bit arithmetic. Each subdivision covers a box by closed children. A box left unresolved or an arithmetic exception causes the run to fail.
+The C++17 sources \texttt{check\_gap.cpp} and \texttt{check\_gap2.cpp} implement the interval tests with signed integer endpoints in units of $2^{-22}$. Multiplication, division, and squaring use outward rounding by integer quotient and remainder. Square roots are bracketed by integer square comparisons, with a floating-point estimate used to initialize the integer search. The checked endpoint magnitudes are below $2^{31}$, so their products fit in signed 64-bit arithmetic. Each subdivision covers a box by closed children. A box left unresolved or an arithmetic exception causes the run to fail. The new verifiers use the same lattice and integer operations, with 128-bit intermediates for the higher moment Gram contractions.
+
+In the verifier computations, floating point seeds the integer square root and local witness searches and proposes Gram polynomials and weighted-row coefficients. Acceptance uses outward integer intervals, including the interpolation error bound over the 48 closed bins in the finite support-weighted test.
 
 Run \texttt{python3 check\_gap.py} in \texttt{anc/} for the baseline certificate. The driver checks the tensor contractions and scalar expansions with exact rational arithmetic, compiles the verifier, and invokes it with arguments \texttt{3 8 0 3}, representing $t_b=3/8$ and $0\le\tau\le1/3$. The certificate output is
 \begin{verbatim}
@@ -411,7 +662,7 @@ COVERED t=77/200 parts=128/128 cells=9681236 excluded=4734913 empty=105769 depth
 }
 Here \texttt{cells} counts visited outer boxes, \texttt{empty} counts terminal boxes discharged by the outer spectral checks, and \texttt{excluded} counts terminal boxes discharged by subsequent checks. The maximum outer depth within a partition is \texttt{depth}. The extended counts satisfy $9{,}681{,}236=2(4{,}734{,}913+105{,}769)-128$. A local independent replay on 30 November 2026 with four jobs took 10 min 20 s. The reported wall times for the extended certificate measure the interval jobs after the rational checks and compilation.
 
-The ancillary file \texttt{SHA256SUMS} lists the digests for both drivers and both C++ sources. The C++ source digests are
+The ancillary file \texttt{SHA256SUMS} includes the digests for these inherited drivers and C++ sources. The C++ source digests are
 \begin{center}
 \small
 \begin{tabular}{l}
@@ -422,16 +673,116 @@ The ancillary file \texttt{SHA256SUMS} lists the digests for both drivers and bo
 \end{tabular}
 \end{center}
 
-\clearpage
+\subsection{Uniform replay at \texorpdfstring{$193/500$}{193/500}}\label{sec:uniform-replay}
+
+The uniform run compiles \texttt{check\_gap3\_uniform.cpp} from the ancillary files. This frozen source extends \texttt{check\_gap2.cpp}. Its quadratic witness search uses the integer reciprocal hull and centered residual covariance after removing the head or two named atoms. For the uniform replay run
+\begin{verbatim}
+python3 check_gap3.py --uniform-386 --target 193/500 \
+  --jobs 3 --parts 128 --depth 44
+\end{verbatim}
+The driver checks the frozen source digest, performs the exact PMD(3) and weighted-row checks, and compiles with \texttt{c++ -std=c++17 -O3 -Wall -Wextra}. For $j=0,\ldots,127$, the $j$th job calls the binary with arguments
+\[
+ 193\quad 500\quad 0\quad 3\quad
+ 32768j\quad 32768(j+1)\quad 44 .
+\]
+The head endpoints in these arguments are lattice integers, giving the closed head intervals $[j/128,(j+1)/128]$. The other outer coordinates begin with their full ranges from Section~\ref{sec:spectral}. The range limit is inclusive. Ordinary visits at this endpoint use a shortened, unconditioned witness menu. Partitions $116$ through $119$ attain the outer depth cap of $44$. At a terminal unresolved outer box the verifier tries the full quadratic witness menu, then the signed second-atom cover of Section~\ref{sec:refinements}. These tests can use the distinct-triple bins, including the conditioned bins and two-named-atom polynomial bound of Section~\ref{sec:refinements}, and the weighted repeated-row bound of Section~\ref{sec:weighted}. The driver clears \texttt{GAP2\_POLISH}, disabling that local witness search. If a signed subinterval remains unresolved, the outer box fails.
+
+The uniform coverage counts are
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Parts & Outer nodes & Excluded leaves & Empty leaves & Max depth\\
+\midrule
+128/128 & 31,862,454 & 15,711,296 & 219,995 & 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+They satisfy $31{,}862{,}454=2(15{,}711{,}296+219{,}995)-128$. The archived transcript lists the count for every partition. The frozen C++ source digest is
+\begin{center}\small\texttt{5f6b1b58652b4c23d38b96c0ad760b6297dacc92ed8e7b13c1c0dc2565abeeab}\end{center}
+
+\subsection{Finite-dimensional replay at \texorpdfstring{$167/400$}{167/400}}\label{sec:finite-replay}
+
+Run the following commands in \texttt{anc/}. The \texttt{small} mode uses the direct spectral cover in dimensions three and four. The \texttt{finite} mode uses the fixed integer dimension in the moment and repeated group tests. The optional finite-count weighted test is enabled in dimension 12.
+{\small
+\begin{verbatim}
+python3 check_gap4.py small  --dims 3 4  --target 167/400 --depth 26
+python3 check_gap4.py finite --dims 5 11 --target 167/400 --depth 26
+python3 check_gap4.py finite --dims 12 12 --target 167/400 --depth 23 \
+  --finite-trace
+\end{verbatim}
+}
+Each call to the C++17 verifier starts with the whole head interval, intersects it with the bounds of Section~\ref{sec:new-spectral}, and uses the outward enclosure of $1/n$. For \texttt{finite} the initial box also has $-1\le p\le1$, $0\le\mu\le1$. At depth 19 a surviving outer box is replaced by two signed second-atom subtrees. Their magnitude bounds follow from $s_4/s_2$ and $s_2/(n-1)$ on the tail left after removing $m$. If required at the signed depth limit, the code invokes the additional local test with up to two bisection levels. A visit is counted once in the outer or signed tree. Local tests within a terminal node count as closure of that node. The two direct covers use bisection in the head or head and second coordinate. The driver checks the \texttt{COVERED} summary and the identity $N_{\rm nodes}=2(N_{\rm excluded}+N_{\rm empty})-1$ for each dimension before reporting \texttt{ALL DIMENSIONS COVERED}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Nodes & Excluded & Empty & Outer depth & Signed depth\\
+\midrule
+3 & 29 & 14 & 1 & 6 & 0 \\
+4 & 1,675 & 732 & 106 & 16 & 0 \\
+5 & 23,663 & 7,473 & 4,359 & 19 & 5 \\
+6 & 55,297 & 17,697 & 9,952 & 19 & 9 \\
+7 & 113,219 & 36,409 & 20,201 & 19 & 11 \\
+8 & 230,001 & 75,098 & 39,903 & 19 & 13 \\
+9 & 465,237 & 164,216 & 68,403 & 19 & 16 \\
+10 & 1,070,123 & 390,484 & 144,578 & 19 & 16 \\
+11 & 2,898,919 & 1,086,874 & 362,586 & 19 & 18 \\
+12 & 7,583,669 & 2,974,837 & 816,998 & 19 & 21 \\
+\bottomrule
+\end{tabular}
+\caption{Full-domain coverage in each dimension at $T_*=167/400$. Every row gives the strict bound $S/n>400/233$.}
+\label{tab:finite}
+\end{table}
+
+The attained depths in Table~\ref{tab:finite} are below the corresponding caps. These runs used the ordinary quadratic witnesses with the strengthened spectral, tensor norm and repeated-row tests. The supplementary diagnostics exercise the higher-degree witnesses and the odd-block estimates in Section~\ref{sec:higher}.
+
+The ancillary diagnostics are
+\begin{verbatim}
+python3 check_v2_exact.py
+python3 check_gap3.py --diagnostics
+python3 check_gap4.py diagnostics
+\end{verbatim}
+The independent rational check enumerates ordered tensor components for the PMD(4) Gram entries, the projected cubic and quartic cost, the endpoint correction and the sharper tensor metric. It also checks residual moments, cofactor contractions and the weighted row inequalities. The PMD(3) and PMD(4) drivers check further rational spectra, compare rational quantities with the integer enclosures and retain the Cartan controls at $t=1/2$. These checks supplement the exhaustive coverage. The ancillary README lists the driver flags, run logs and source digests.
+
+
+Table~\ref{tab:recorded} records earlier searches that informed the choice of the common endpoint $167/400$. The common-endpoint runs in Table~\ref{tab:finite} supply the certificate for Proposition~\ref{prop:finite}. Neither proof uses the historical searches. This release omits the earlier $n=11$ source and the provenance report.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Recorded $T$ & Recorded value $1/(1-T)$ & Nodes & Excluded & Empty\\
+\midrule
+3 & $1048559/2097152$ & $2097152/1048593$ & 11,007 & 5,495 & 9 \\
+4 & $9/20$ & $20/11$ & 15,535 & 7,507 & 261 \\
+5 & $11/25$ & $25/14$ & 340,657 & 119,947 & 50,382 \\
+6 & $43/100$ & $100/57$ & 219,975 & 76,357 & 33,631 \\
+7 & $43/100$ & $100/57$ & 1,249,567 & 463,016 & 161,768 \\
+8 & $21/50$ & $50/29$ & 342,059 & 114,732 & 56,298 \\
+9 & $21/50$ & $50/29$ & 841,461 & 306,693 & 114,038 \\
+10 & $21/50$ & $50/29$ & 2,582,325 & 975,084 & 316,079 \\
+11 & $21/50$ & $50/29$ & 11,396,805 & 4,586,048 & 1,112,355 \\
+12 & $167/400$ & $400/233$ & 7,583,669 & 2,974,837 & 816,998 \\
+\bottomrule
+\end{tabular}
+\caption{Historical search records. Table~\ref{tab:finite} gives the bounds established by the released finite-dimensional certificates and separately certifies the $n=12$ endpoint.}
+\label{tab:recorded}
+\end{table}
+
 \begin{proof}[Proof of Theorem~\ref{thm:gap}]
 For $n=1$, minimality gives $S=0$. For $n=2$, the principal curvatures are $\lambda,-\lambda$ with $\lambda^2=S/2>0$. The two independent zero traces of $\mathcal H_{iil}$ force $\mathcal H_{11l}=\mathcal H_{22l}=0$ for each $l$, which exhausts the symmetric cubic in dimension two. Simons' identity then gives $S=n$, contrary to the hypothesis.
 
-For $n\ge3$, suppose $0<t\le T_*$. The limiting array supplied by the maximum principle has its spectrum in the covered domain. For $0<t\le t_b$ the baseline certificate gives strictly negative upper bounds for every cubic group at $t_b$, and Section~\ref{sec:exclusion} transfers these bounds to $t$. For $t_b\le t\le T_*$ the extended certificate verifies the strict bounds using \eqref{eq:endpoint} and the penalty at $T_*$. In each range the total cubic mass is one, so the corresponding group bounds force the scalar test to be strictly negative, contradicting its nonnegativity. Therefore $t>77/200$, and $S/n=1/(1-t)>200/123$.
+For $n\ge3$, suppose $0<t\le193/500$. The limiting array supplied by the maximum principle has its spectrum in the covered domain. For $0<t\le t_b$ the baseline certificate gives strictly negative upper bounds for every cubic group at $t_b$, and Section~\ref{sec:exclusion} transfers these bounds to $t$. For $t_b\le t\le193/500$ the uniform replay uses \eqref{eq:endpoint} and the penalty at $T_*=193/500$. For witnesses with $\eta\ne0$, $\zeta\ne0$ or $L>2$, the verifier includes the endpoint correction, using an upper bound for $\max(0,C_*)(8/3-1/T_*)$. The group bounds, weighted by cubic masses summing to one, force the scalar test to be negative in each range, contradicting its nonnegativity. Therefore $t>193/500$ and $S/n=1/(1-t)>500/307$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Fix $3\le n\le12$. The baseline already excludes $0<t\le t_b$. For $t_b\le t\le167/400$ use the corresponding row of Table~\ref{tab:finite}, the endpoint bound \eqref{eq:endpoint}, and $\Pi_t\ge\Pi_{167/400}$. At every surviving spectral point, the bounds for all cubic groups use a common admissible witness and a common tensor-metric weight. Summing with their nonnegative masses, which sum to one, gives a strictly negative total. This contradicts nonnegativity. Thus $t>167/400$, which is equivalent to $S/n>400/233$.
 \end{proof}
 
 \section{Relation to earlier work}
 
-Cheng--Li--Wei--Yin~\cite[\S~3]{CLWY} use the test function $F=Sf_4/4-7f_3^2/30$, the limiting-array framework, and the basic tensor constraints used here. PMD(2) and the interval certificates give the uniform threshold $200n/123$ for complete hypersurfaces with constant $S$. Version~1 of the preprint by Cheng--Li--Wei~\cite{CLWY} gives a larger threshold for $n=4$ and a smaller one for $n=5$ compared with $200n/123$. Both v1 thresholds exceed the baseline value $8n/5$. Table~\ref{tab:comparison} records these bounds and results with other pinching hypotheses.
+Cheng--Li--Wei--Yin~\cite[\S~3]{CLWYv2} use the test function $F=Sf_4/4-7f_3^2/30$, the limiting-array framework, and the basic tensor constraints used here. The ancillary $77/200$ certificate establishes the earlier uniform threshold $200n/123$. The new threshold $500n/307$ increases it by $100n/37761$. Version~1 of the preprint by Cheng--Li--Wei~\cite{CLWv1} gives a larger threshold for $n=4$ and a smaller one for $n=5$ compared with $500n/307$. Both their thresholds exceed the baseline value $8n/5$. Proposition~\ref{prop:finite} exceeds both of those dimension-specific constants in their respective dimensions. Table~\ref{tab:comparison} records these bounds and results with other pinching hypotheses.
 
 \begin{table}[htbp]
 \centering
@@ -442,15 +793,17 @@ Cheng--Li--Wei--Yin~\cite[\S~3]{CLWY} use the test function $F=Sf_4/4-7f_3^2/30$
 \toprule
 Work & Bound for $S>n$ or related result \\
 \midrule
+Cheng~\cite{Cheng1990} & $S\ge6$ for complete hypersurfaces with constant $S$ in $n=3$ \\
 Suh--Yang~\cite{SuhYang} & $S>10n/7$ for closed hypersurfaces \\
 R.~Chen~\cite{Chen} & $S>85n/59$ for closed hypersurfaces, $n\ge4$ \\
-Cheng--Li--Wei (v1)~\cite{CLWY} & For complete hypersurfaces: $S/n>50000/29609$ for $n=4$ and $S/n>100000/61983$ for $n=5$ \\
-Cheng--Li--Wei--Yin (v2)~\cite{CLWY} & $S>3n/2$ for complete hypersurfaces, $n\ge4$ \\
+Cheng--Li--Wei (v1)~\cite{CLWv1} & For complete hypersurfaces: $S/n>50000/29609$ for $n=4$ and $S/n>100000/61983$ for $n=5$ \\
+Cheng--Li--Wei--Yin (v2)~\cite{CLWYv2} & $S>3n/2$ for complete hypersurfaces, $n\ge4$ \\
 Cheng--Wei--Yamashiro~\cite{CWY} & $S>1.8252n-0.712898$ for complete hypersurfaces with constant $f_3$, $n\ge5$ \\
 Ge--Tan--Yan--Zhang~\cite{GTYZ} & $S\ge2n$ for closed connected hypersurfaces with constant $f_3$, $n\ge5$ \\
 Guan~\cite{Guan} & $S\ge2n$ for closed oriented hypersurfaces with constant $f_3$, $n\ge3$ \\
 Ding--Xin~\cite{DingXin}, Xu--Xu~\cite{XuXu}, Lei--Xu--Xu~\cite{LeiXuXu} & Pinching results for closed hypersurfaces allowing $S$ to vary \\
-This paper & $S>200n/123$ for complete hypersurfaces with constant $S$ ($200/123\approx1.626$) \\
+Ancillary $77/200$ certificate & $S>200n/123$ for complete hypersurfaces with constant $S$ \\
+This paper & $S>500n/307$ for complete hypersurfaces with constant $S$ and $S>400n/233$ for $3\le n\le12$ \\
 \bottomrule
 \end{tabular}
 \caption{Comparison for minimal hypersurfaces of $S^{n+1}(1)$. The gap bounds assume constant $S>n$. The Ding--Xin, Xu--Xu, and Lei--Xu--Xu row concerns pinching without assuming $S$ constant.}
@@ -462,7 +815,11 @@ This paper & $S>200n/123$ for complete hypersurfaces with constant $S$ ($200/123
 
 \bibitem{Chen} R.~Chen, \emph{An improved second pinching theorem for minimal hypersurfaces with constant scalar curvature in spheres}, arXiv:2609.17586 (2026).
 
-\bibitem{CLWY} Q.-M.~Cheng, F.~Li, G.~Wei, and J.~Yin, \emph{An improved result on Chern conjecture}, arXiv:2610.05276v2 (2026). Version~1, arXiv:2610.05276v1 (2026), is by Q.-M.~Cheng, F.~Li, and G.~Wei.
+\bibitem{Cheng1990} Q.-M.~Cheng, \emph{Complete minimal hypersurfaces in $S^4(1)$ with constant scalar curvature}, Osaka J.~Math. \textbf{27} (1990), no.~4, 885--892. DOI: \href{https://doi.org/10.18910/8317}{10.18910/8317}.
+
+\bibitem{CLWv1} Q.-M.~Cheng, F.~Li, and G.~Wei, \emph{An improved result on Chern conjecture} (2026), arXiv:2610.05276v1.
+
+\bibitem{CLWYv2} Q.-M.~Cheng, F.~Li, G.~Wei, and J.~Yin, \emph{An improved result on Chern conjecture} (2026), arXiv:2610.05276v2.
 
 \bibitem{CWY} Q.-M.~Cheng, G.~Wei, and T.~Yamashiro, \emph{The second gap of the scalar curvature of complete minimal hypersurfaces}, Comm. Anal. Geom. \textbf{33} (2025), no.~3, 623--636. Preprint version: \emph{Chern conjecture on minimal hypersurfaces}, arXiv:2104.14057 (2021).
 
@@ -491,6 +848,6 @@ This paper & $S>200n/123$ for complete hypersurfaces with constant $S$ ($200/123
 \end{thebibliography}
 
 \bigskip
-\noindent OpenAI Codex assisted with computations and manuscript preparation. GPT-6 Pro and Claude Opus provided referee-style reviews.
+\noindent Anthropic Claude Code (Claude Opus 5.5), OpenAI Codex (GPT-6.2 Sol / Astra), and OpenAI ChatGPT (GPT-6 Pro) assisted with computations, manuscript preparation, and referee-style review.
 
 \end{document}

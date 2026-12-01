@@ -1,0 +1,27 @@
+EXACT PMD3 spectra=12 projected_cubic=passed hankel=passed weighted_trials=60 offdiagonal=passed
+2026-12-01 03:06:19.614 xcodebuild[65878:6621866]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-01 03:06:19.931 xcodebuild[65878:6621865] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+RATIONAL ENCLOSURES spectra=60 passed
+CARTAN RETAINED
+m_lo=2772992 h_lo=1040384 quadratic_upper_units=19313 with_cubic_units=-827 polished_units=-827 final_units=-827 EXCLUDED
+m_lo=2775040 h_lo=1032192 quadratic_upper_units=-2051 with_cubic_units=-2051 polished_units=-2051 final_units=-2051 EXCLUDED
+m_lo=2772992 h_lo=1032192 quadratic_upper_units=21621 with_cubic_units=20519 polished_units=7734 final_units=7734 UNRESOLVED
+m_lo=2783232 h_lo=1015808 quadratic_upper_units=1134 with_cubic_units=-1415 polished_units=-1415 final_units=-1415 EXCLUDED
+m_lo=2613248 h_lo=1040384 quadratic_upper_units=85398 with_cubic_units=85398 polished_units=79094 final_units=79094 UNRESOLVED
+m_lo=2768896 h_lo=1040384 quadratic_upper_units=52083 with_cubic_units=52083 polished_units=43754 final_units=43754 UNRESOLVED
+m_lo=3145728 h_lo=1474560 quadratic_upper_units=-2730 with_cubic_units=-3431 polished_units=-3431 final_units=-3431 EXCLUDED
+m_lo=3768320 h_lo=2818048 infeasible
+signed_box 2772992 1040384 COVERED cells=3 empty=0 excluded=2
+signed_box 2775040 1032192 COVERED cells=1 empty=0 excluded=1
+signed_box 2772992 1032192 COVERED cells=7 empty=0 excluded=4
+signed_box 2783232 1015808 COVERED cells=3 empty=0 excluded=2
+signed_box 2613248 1040384 COVERED cells=29 empty=15 excluded=0
+signed_box 2768896 1040384 COVERED cells=13 empty=5 excluded=2
+signed_box 3145728 1474560 COVERED cells=1 empty=0 excluded=1
+signed_box 3768320 2818048 COVERED cells=1 empty=1 excluded=0
+seconds=0.0256813
+n=1024 lattice 2773606 2773607 594168 594169 1032878 1032879 4096 4096 -1923779 -1923778
+t=2/5 EXCLUDED empty=0
+t=41/100 UNRESOLVED upper_units=147127 empty=0
+t=21/50 UNRESOLVED upper_units=345131 empty=0
+diagnostic_wall_seconds=2.39

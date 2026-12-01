@@ -1,0 +1,32 @@
+quartic rational enclosures=37 finite tail enclosures=108
+rational n= 1024 axes= 2782538 2782539 591686 591687 1035091 1035092 4096 4096 -1913255 -1913254
+tensor= single norm lower PMD2/3/4= 0.0426717892 0.0588576550 0.0635265976 omega= 0.0000000000 rank4= 9
+tensor= mixed norm lower PMD2/3/4= 0.0387600519 0.0398631390 0.0432967140 omega= 0.0232266725 rank4= 9
+tensor= head-row norm lower PMD2/3/4= 0.0374617332 0.0450383378 0.0460725423 omega= 0.0000000000 rank4= 9
+previous mixed Omega range 0.0229302653 0.0229871325
+stage=0 minor_upper=-101 moments [-3311,-431] [103,976] [-237,70] [0,58] base=4816 quartic=9475 H=0.0625 mixed=4816
+stage=1 minor_upper=-101 moments [-3311,-1916] [103,581] [-121,-8] [0,35] base=4623 quartic=9067 H=0.0625 mixed=4623
+stage=2 minor_upper=-101 moments [-3311,-1916] [103,581] [-121,-8] [0,35] base=-2146 quartic=-1404 H=0.0625 mixed=-2146
+stage=3 minor_upper=-101 moments [-3311,-1916] [103,581] [-121,-8] [0,35] base=-1062 quartic=-12170 H=0.25 mixed=-12170
+ odd_cut=6/64 branch=1 upper=-20218 odd_cut=6/64 branch=2 upper=-2238 paired=covered
+EXCLUDED empty=1 nodes=1 excluded=0
+depth-27 mixed Omega range 0.0225710267 0.0227109841
+stage=0 minor_upper=6036 moments [-5573,4499] [0,1482] [-395,342] [0,105] base=103974 quartic=108614 H=0.0625 mixed=103974
+stage=1 minor_upper=6036 moments [-5573,2592] [0,1482] [-395,196] [0,105] base=103974 quartic=108416 H=0.0625 mixed=103974
+stage=2 minor_upper=6036 moments [-5573,2592] [0,1482] [-395,196] [0,105] base=103974 quartic=108416 H=0.0625 mixed=103974
+stage=3 minor_upper=6036 moments [-5573,2592] [0,1482] [-395,196] [0,105] base=9405 quartic=69977 H=0.0625 mixed=9405
+ odd_cut=6/64 branch=1 upper=-202 odd_cut=6/64 branch=2 upper=206923 paired=open odd_cut=12/64 branch=1 upper=25794 odd_cut=12/64 branch=2 upper=180596 paired=open odd_cut=3/64 branch=1 upper=-202 odd_cut=3/64 branch=2 upper=213505 paired=open
+EXCLUDED empty=0 nodes=7 excluded=4
+sharp-row mixed Omega range 0.0231833240 0.0232411572
+stage=0 minor_upper=2804 moments [-10610,-3067] [729,3334] [-1010,501] [0,306] base=6065 quartic=12182 H=0.0625 mixed=6065
+stage=1 minor_upper=2804 moments [-10610,-4825] [729,3158] [-1010,-37] [0,306] base=5958 quartic=11887 H=0.0625 mixed=5958
+stage=2 minor_upper=2804 moments [-10610,-4825] [729,3158] [-1010,-37] [0,306] base=5958 quartic=11887 H=0.0625 mixed=5958
+stage=3 minor_upper=2804 moments [-10610,-4825] [729,3158] [-1010,-37] [0,306] base=-2449 quartic=-1391 H=0.0625 mixed=-2449
+ odd_cut=6/64 branch=1 upper=-4524 odd_cut=6/64 branch=2 upper=-182 paired=covered
+EXCLUDED empty=0 nodes=1 excluded=1
+attainable spectrum:
+EXCLUDED empty=0 nodes=1 excluded=1
+RATIONAL ENCLOSURES spectra=60 passed
+CARTAN RETAINED
+CARTAN n=6 RETAINED
+CARTAN n=12 RETAINED

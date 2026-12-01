@@ -1,17 +1,21 @@
-# A dimension-independent gap $S>200n/123$ for complete minimal hypersurfaces of the sphere with constant scalar curvature
+# Complete Minimal Hypersurfaces of Spheres with Constant S: S > n Implies S > 500n/307
 
-**Yi Yu**
+**Theorem. Every complete minimal hypersurface of the unit sphere S^{n+1} with constant squared norm S of the second fundamental form and S > n satisfies S > 500n/307; for 3 ≤ n ≤ 12, S > 400n/233.**
 
-Zenodo: [doi:10.5281/zenodo.24698499](https://doi.org/10.5281/zenodo.24698499) (version 1.0; all versions: [doi:10.5281/zenodo.24698498](https://doi.org/10.5281/zenodo.24698498))
+**Yi Yu**, New York University
 
-Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. We prove that $S>n$ implies $S>200n/123$. In dimensions $n\ge3$, a limiting form of the Omori–Yau maximum principle and tensor projection inequalities reduce the proof to two exhaustive outward-rounded interval certificates in four spectral variables. The degree-two polynomial multiplier bound on diagonals, PMD(2), and a uniform endpoint estimate extend the exclusion to $t=77/200$, where $t=(S-n)/S$. Dimensions one and two are treated directly. The accompanying verifiers and rational checks reproduce the calculation.
+📄 PDF: [main.pdf (this repository)](main.pdf) · [Zenodo file](https://zenodo.org/records/24726908/files/main.pdf)
+
+Zenodo: [doi:10.5281/zenodo.24726908](https://doi.org/10.5281/zenodo.24726908) (version 2.0; all versions: [doi:10.5281/zenodo.24698498](https://doi.org/10.5281/zenodo.24698498)). Previous version (1.0, S > 200n/123): [doi:10.5281/zenodo.24698499](https://doi.org/10.5281/zenodo.24698499).
+
+Let $M^n$ be a complete minimal hypersurface of the unit sphere with constant squared norm $S$ of the second fundamental form. A limiting form of the Omori–Yau maximum principle reduces the proof to tensor inequalities and exhaustive spectral certificates with outward integer rounding, both using only degree-two diagonal polynomial witnesses. At $t=(S-n)/S=193/500$ the uniform certificate gives the dimension-independent bound; finite-count moment constraints, a sharper tensor metric and strengthened repeated-row tests extend coverage to $t=167/400$ in dimensions three through twelve. The ancillary files contain the verifiers and exact rational checks.
 
 **Files**
 - `main.pdf` and `main.tex`
 - `anc/`: scripts, recorded outputs and SHA-256 checksums; see `anc/README.md` for the replay command.
 
-**Review.** AI-assisted reviews only. GPT-6 Pro (OpenAI) and a Claude referee (Anthropic) reviewed the release version; their findings were applied in this version, and both confirmed the final changes. **There has been no human peer review.**
+**Review.** AI-assisted reviews only (GPT-6 Pro and a Claude referee). There has been no human peer review.
 
-**AI use.** Anthropic Claude Code (Claude Opus 5.5) and OpenAI Codex (GPT-6.2) were used for derivations, scripts, checks and writing; OpenAI ChatGPT (GPT-6 Pro) for referee reports and literature checks; DeepSeek for applying the agreed referee edits. The author is responsible for the content.
+**AI use.** Anthropic Claude Code (Claude Opus 5.5), OpenAI Codex (GPT-6.2 Sol / Astra), and OpenAI ChatGPT (GPT-6 Pro) assisted with computations, manuscript preparation, and referee-style review.
 
 **License.** The paper and the README files: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scripts and data in `anc/`: MIT (see `LICENSE`).

@@ -1,0 +1,18 @@
+n=3 T=167/400
+COVERED cells=29 excluded=14 empty=1 depth=6 signed_depth=0 medium=0 seconds=0.000405292
+n=4 T=167/400
+COVERED cells=1675 excluded=732 empty=106 depth=16 signed_depth=0 medium=0 seconds=0.0181171
+n=5 T=167/400
+COVERED cells=23663 excluded=7473 empty=4359 depth=19 signed_depth=5 medium=21 seconds=0.771559
+n=6 T=167/400
+COVERED cells=55297 excluded=17697 empty=9952 depth=19 signed_depth=9 medium=271 seconds=2.69897
+n=7 T=167/400
+COVERED cells=113219 excluded=36409 empty=20201 depth=19 signed_depth=11 medium=944 seconds=8.45111
+n=8 T=167/400
+COVERED cells=230001 excluded=75098 empty=39903 depth=19 signed_depth=13 medium=3966 seconds=24.9608
+n=9 T=167/400
+COVERED cells=465237 excluded=164216 empty=68403 depth=19 signed_depth=16 medium=19053 seconds=66.5287
+n=10 T=167/400
+COVERED cells=1070123 excluded=390484 empty=144578 depth=19 signed_depth=16 medium=85987 seconds=204.04
+n=11 T=167/400
+COVERED cells=2898919 excluded=1086874 empty=362586 depth=19 signed_depth=18 medium=400221 seconds=688.615
